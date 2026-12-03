@@ -1585,9 +1585,19 @@ body.blacked #black { display: block; }
       <text class="irt" x="1050" y="410" text-anchor="middle">IR</text>
       <text class="irs" x="1050" y="460" text-anchor="middle">one codec per protocol</text>
       </g>
+      <g data-step="4">
+      <rect x="1320" y="456" width="320" height="48" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
+      <text class="gt" x="1050" y="570" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
+      <path d="M1318 496 C 1270 496, 1270 470, 1224 470" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
+      </g>
+      <g data-step="5">
+      <path class="ln" d="M1220 410 C 1280 410, 1260 356, 1318 356" marker-end="url(#tr-arr)"/>
+      <rect class="nd on" x="1320" y="332" width="320" height="48" rx="6"/>
+      <text class="ct on" x="1340" y="365">Responses</text>
+      </g>
     </svg>
   </div>
-  <p class="foot-note" data-step="4"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
+  <p class="foot-note" data-step="6"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
   <aside class="notes"><ul>
     <li>Client speaks Messages, Anthropic speaks Messages: pass through</li>
     <li>Swap model id, auth, path</li>
@@ -1595,6 +1605,8 @@ body.blacked #black { display: block; }
     <li>Click: Anthropic says 429</li>
     <li>Click: fallback, same model on Bedrock Messages, still pass through</li>
     <li>Click: other wire protocol, e.g. Converse: translate via IR</li>
+    <li>Click: Converse says 429</li>
+    <li>Click: fallback to Responses, still via IR</li>
     <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback rides on this</li>
     <li>Group: same model, several hosts</li>
