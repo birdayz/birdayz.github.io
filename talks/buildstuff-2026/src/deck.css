@@ -483,3 +483,6 @@ body.blacked #black { display: block; }
 .tr .ir { fill: rgba(155,123,255,.10); stroke: var(--violet); stroke-width: 2.5; filter: drop-shadow(0 0 22px rgba(155,123,255,.45)); }
 .tr .irt { font-family: var(--display); font-weight: 600; font-size: 96px; fill: var(--ink); }
 .tr .irs { font-family: var(--mono); font-size: 19px; letter-spacing: .04em; fill: var(--violet); }
+.card.brand::before { background: var(--c); box-shadow: 0 0 24px var(--c); }
+.card .k.ph { display: flex; align-items: center; gap: 16px; }
+.card .ph .pi { width: 44px; height: 44px; flex: none; color: var(--c); }
