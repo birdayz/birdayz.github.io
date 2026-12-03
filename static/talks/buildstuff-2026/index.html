@@ -832,7 +832,7 @@ body.blacked #black { display: block; }
   <p class="eyebrow">The obvious question</p>
   <h2 class="h">Isn't this just an API gateway?</h2>
   <div class="area top-l">
-    <div class="cols c-46">
+    <div class="cols">
       <div class="card bar-b bar" data-step="1">
         <p class="k">API gateway · thinks in HTTP</p>
         <pre class="code" style="font-size:24px"><span class="k">route</span>  /orders/*  → orders:8080
@@ -843,7 +843,7 @@ body.blacked #black { display: block; }
       <div class="card bar" data-step="2">
         <p class="k">AI gateway · thinks in GenAI</p>
         <pre class="code" style="font-size:24px"><span class="k">provider</span>  my-anthropic, my-bedrock
-<span class="k">model</span>     allowlist models, fallbacks, smart model routers
+<span class="k">model</span>     allowlist, fallbacks, smart routing
 <span class="k">mcp</span>       all the tools you want
 <span class="k">identity</span>  users, agents, applications</pre>
         <p style="margin-top:20px">You configure GenAI stuff.</p>
