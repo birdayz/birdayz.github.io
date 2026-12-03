@@ -1515,7 +1515,7 @@ body.blacked #black { display: block; }
   <h2 class="h">Protocol translation</h2>
   <div class="area top-l">
     <svg class="tr" viewBox="0 0 1640 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs><marker id="tr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#43f5e0"/></marker></defs>
+      <defs><marker id="tr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#43f5e0"/></marker><marker id="tr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff5c7a"/></marker></defs>
       <text class="k" x="0" y="40">Same wire API</text>
       <text class="t" x="0" y="96">Pass through</text>
       <text class="s" x="0" y="140">No translation</text>
@@ -1529,10 +1529,16 @@ body.blacked #black { display: block; }
       <text class="nt" x="1344" y="105">Messages</text><text class="who" x="1616" y="102" text-anchor="end">Anthropic</text>
       <g data-step="1">
       <rect x="1320" y="63" width="320" height="64" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
-      <text class="gt" x="1480" y="170" text-anchor="middle" style="fill:var(--bad)">✕ 529 overloaded</text>
+      <text class="gt" x="1480" y="46" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
+      <path d="M1318 117 L 1224 117" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
       </g>
       <g data-step="2">
-      <text class="k v" x="0" y="250">Fallback · other wire API</text>
+      <path class="ln" d="M1150 127 L 1150 162 Q 1150 182 1170 182 L 1318 182" marker-end="url(#tr-arr)"/>
+      <rect class="nd on" x="1320" y="150" width="320" height="64" rx="6"/>
+      <text class="nt" x="1344" y="192">Messages</text><text class="who" x="1616" y="189" text-anchor="end">Bedrock</text>
+      </g>
+      <g data-step="3">
+      <text class="k v" x="0" y="250">Different wire API</text>
       <text class="t" x="0" y="306">Translate via IR</text>
       <text class="s" x="0" y="350">Lossy.</text>
       <text class="s dim" x="0" y="414">Thinking traces are not</text>
@@ -1578,12 +1584,13 @@ body.blacked #black { display: block; }
       </g>
     </svg>
   </div>
-  <p class="foot-note" data-step="3"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
+  <p class="foot-note" data-step="4"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
   <aside class="notes"><ul>
     <li>Client speaks Messages, Anthropic speaks Messages: pass through</li>
     <li>Swap model id, auth, path</li>
-    <li>Click: Anthropic fails</li>
-    <li>Click: fallback to the same model on Bedrock Converse, translate via IR</li>
+    <li>Click: Anthropic says 429</li>
+    <li>Click: fallback, same model on Bedrock Messages, still pass through</li>
+    <li>Click: other wire API, e.g. Converse: translate via IR</li>
     <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback rides on this</li>
     <li>Group: same model, several hosts</li>
