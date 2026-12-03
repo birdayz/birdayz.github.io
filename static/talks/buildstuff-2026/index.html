@@ -1573,24 +1573,25 @@ body.blacked #black { display: block; }
       <text class="ct" x="1340" y="303">Chat Completions</text>
       <rect class="nd" x="1320" y="332" width="320" height="48" rx="6"/>
       <text class="ct" x="1340" y="365">Responses</text>
-      <rect class="nd" x="1320" y="394" width="320" height="48" rx="6"/>
-      <text class="ct" x="1340" y="427">Messages</text>
-      <rect class="nd on" x="1320" y="456" width="320" height="48" rx="6"/>
-      <text class="ct on" x="1340" y="489">Converse</text><text class="who" x="1616" y="487" text-anchor="end">Bedrock</text>
+      <rect class="nd on" x="1320" y="394" width="320" height="48" rx="6"/>
+      <text class="ct on" x="1340" y="427">Messages</text><text class="who" x="1616" y="425" text-anchor="end">Anthropic</text>
+      <rect class="nd" x="1320" y="456" width="320" height="48" rx="6"/>
+      <text class="ct" x="1340" y="489">Converse</text>
       <rect class="nd" x="1320" y="518" width="320" height="48" rx="6"/>
       <text class="ct" x="1340" y="551">generateContent</text>
-      <path class="ln" d="M780 418 C 840 418, 820 410, 880 410"/>
-      <path class="ln" d="M1220 410 C 1280 410, 1260 480, 1318 480" marker-end="url(#tr-arr)"/>
+      <path class="ln" d="M780 418 C 830 418, 830 560, 900 560 L 1200 560 C 1270 560, 1270 418, 1318 418" marker-end="url(#tr-arr)"/>
+      <text class="cap" x="1050" y="590" text-anchor="middle">direct</text>
       <rect class="ir" x="880" y="290" width="340" height="240" rx="10"/>
       <text class="irt" x="1050" y="410" text-anchor="middle">IR</text>
       <text class="irs" x="1050" y="460" text-anchor="middle">one codec per protocol</text>
       </g>
       <g data-step="4">
-      <rect x="1320" y="456" width="320" height="48" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
-      <text class="gt" x="1050" y="570" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
-      <path d="M1318 496 C 1270 496, 1270 470, 1224 470" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
+      <rect x="1320" y="394" width="320" height="48" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
+      <text class="gt" x="1480" y="608" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
+      <path d="M1318 432 C 1290 432, 1290 576, 1250 576 L 1200 576" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
       </g>
       <g data-step="5">
+      <path class="ln" d="M780 418 C 840 418, 820 410, 880 410"/>
       <path class="ln" d="M1220 410 C 1280 410, 1260 356, 1318 356" marker-end="url(#tr-arr)"/>
       <rect class="nd on" x="1320" y="332" width="320" height="48" rx="6"/>
       <text class="ct on" x="1340" y="365">Responses</text>
@@ -1604,9 +1605,9 @@ body.blacked #black { display: block; }
     <li>Pass through often keeps the reasoning traces, even the encrypted ones</li>
     <li>Click: Anthropic says 429</li>
     <li>Click: fallback, same model on Bedrock Messages, still pass through</li>
-    <li>Click: other wire protocol, e.g. Converse: translate via IR</li>
-    <li>Click: Converse says 429</li>
-    <li>Click: fallback to Responses, still via IR</li>
+    <li>Click: first attempt direct, Messages to Messages, no IR</li>
+    <li>Click: 429</li>
+    <li>Click: fallback to another wire protocol: Messages to IR to Responses</li>
     <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback rides on this</li>
     <li>Group: same model, several hosts</li>
