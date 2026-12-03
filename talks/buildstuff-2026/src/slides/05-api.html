@@ -211,83 +211,83 @@
   <p class="eyebrow">Core abstractions</p>
   <h2 class="h">Same request, four wire APIs</h2>
   <div class="area top-l">
-    <div class="cols c4" style="gap:20px">
-      <div>
+    <div class="cols c4" style="gap:20px; align-items:stretch">
+      <div style="display:flex; flex-direction:column">
         <p class="k" style="margin:0 0 10px">Chat Completions</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/chat/completions</span>
+        <pre class="code" style="font-size:15px; margin:0; flex:1"><span class="c">POST /v1/chat/completions</span>
 {
-  <span class="p"><span class="s">"model"</span></span>: <span class="s">"gpt-5"</span>,
-  <span class="p"><span class="s">"stream"</span></span>: <span class="n">true</span>,
-  <span class="p"><span class="s">"max_completion_tokens"</span></span>: <span class="n">256</span>,
-  <span class="p"><span class="s">"messages"</span></span>: [
+  <span class="k">"model"</span>: <span class="s">"gpt-5"</span>,
+  <span class="k">"stream"</span>: <span class="n">true</span>,
+  <span class="k">"max_completion_tokens"</span>: <span class="n">256</span>,
+  <span class="k">"messages"</span>: [
     {
-      <span class="p"><span class="s">"role"</span></span>: <span class="s">"system"</span>,
-      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Be brief."</span>
+      <span class="k">"role"</span>: <span class="s">"system"</span>,
+      <span class="k">"content"</span>: <span class="s">"Be brief."</span>
     },
     {
-      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
-      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Hi"</span>
+      <span class="k">"role"</span>: <span class="s">"user"</span>,
+      <span class="k">"content"</span>: <span class="s">"Hi"</span>
     }
   ]
 }</pre>
       </div>
-      <div>
+      <div style="display:flex; flex-direction:column">
         <p class="k" style="margin:0 0 10px">Messages</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/messages</span>
+        <pre class="code" style="font-size:15px; margin:0; flex:1"><span class="c">POST /v1/messages</span>
 {
-  <span class="p"><span class="s">"model"</span></span>: <span class="s">"claude-sonnet-4-5"</span>,
-  <span class="p"><span class="s">"stream"</span></span>: <span class="n">true</span>,
-  <span class="p"><span class="s">"max_tokens"</span></span>: <span class="n">256</span>,
-  <span class="p"><span class="s">"system"</span></span>: <span class="s">"Be brief."</span>,
-  <span class="p"><span class="s">"messages"</span></span>: [
+  <span class="k">"model"</span>: <span class="s">"claude-sonnet-4-5"</span>,
+  <span class="k">"stream"</span>: <span class="n">true</span>,
+  <span class="k">"max_tokens"</span>: <span class="n">256</span>,
+  <span class="k">"system"</span>: <span class="s">"Be brief."</span>,
+  <span class="k">"messages"</span>: [
     {
-      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
-      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Hi"</span>
+      <span class="k">"role"</span>: <span class="s">"user"</span>,
+      <span class="k">"content"</span>: <span class="s">"Hi"</span>
     }
   ]
 }</pre>
       </div>
-      <div>
+      <div style="display:flex; flex-direction:column">
         <p class="k" style="margin:0 0 10px">Converse</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /model/&lt;model-id&gt;</span>
+        <pre class="code" style="font-size:15px; margin:0; flex:1"><span class="c">POST /model/&lt;model-id&gt;</span>
 <span class="c">  /converse-stream</span>
 {
-  <span class="p"><span class="s">"system"</span></span>: [
-    { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Be brief."</span> }
+  <span class="k">"system"</span>: [
+    { <span class="k">"text"</span>: <span class="s">"Be brief."</span> }
   ],
-  <span class="p"><span class="s">"messages"</span></span>: [
+  <span class="k">"messages"</span>: [
     {
-      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
-      <span class="p"><span class="s">"content"</span></span>: [
-        { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Hi"</span> }
+      <span class="k">"role"</span>: <span class="s">"user"</span>,
+      <span class="k">"content"</span>: [
+        { <span class="k">"text"</span>: <span class="s">"Hi"</span> }
       ]
     }
   ],
-  <span class="p"><span class="s">"inferenceConfig"</span></span>: {
-    <span class="p"><span class="s">"maxTokens"</span></span>: <span class="n">256</span>
+  <span class="k">"inferenceConfig"</span>: {
+    <span class="k">"maxTokens"</span>: <span class="n">256</span>
   }
 }</pre>
       </div>
-      <div>
+      <div style="display:flex; flex-direction:column">
         <p class="k" style="margin:0 0 10px">generateContent</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1beta/models/gemini-2.5-flash</span>
+        <pre class="code" style="font-size:15px; margin:0; flex:1"><span class="c">POST /v1beta/models/gemini-2.5-flash</span>
 <span class="c">  :streamGenerateContent</span>
 {
-  <span class="p"><span class="s">"systemInstruction"</span></span>: {
-    <span class="p"><span class="s">"parts"</span></span>: [
-      { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Be brief."</span> }
+  <span class="k">"systemInstruction"</span>: {
+    <span class="k">"parts"</span>: [
+      { <span class="k">"text"</span>: <span class="s">"Be brief."</span> }
     ]
   },
-  <span class="p"><span class="s">"contents"</span></span>: [
+  <span class="k">"contents"</span>: [
     {
-      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
-      <span class="p"><span class="s">"parts"</span></span>: [
-        { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Hi"</span> }
+      <span class="k">"role"</span>: <span class="s">"user"</span>,
+      <span class="k">"parts"</span>: [
+        { <span class="k">"text"</span>: <span class="s">"Hi"</span> }
       ]
     }
   ],
-  <span class="p"><span class="s">"generationConfig"</span></span>: {
-    <span class="p"><span class="s">"maxOutputTokens"</span></span>: <span class="n">256</span>
+  <span class="k">"generationConfig"</span>: {
+    <span class="k">"maxOutputTokens"</span>: <span class="n">256</span>
   }
 }</pre>
       </div>
