@@ -1547,29 +1547,37 @@ body.blacked #black { display: block; }
 <section class="slide content" aria-label="Model catalog">
   <p class="eyebrow">Models</p>
   <h2 class="h">You need a model catalog</h2>
-  <div class="area">
+  <div class="area top-l">
     <div class="cols c-55">
+      <pre class="code" style="font-size:19px">{"id": "<span class="p">eu.</span>anthropic.claude-haiku-4-5-20251001-v1:0",
+ "model": "anthropic/claude-haiku-4-5",
+ "wire_apis": ["anthropic_messages", "bedrock_converse"],
+ "capabilities": {"reasoning": true, "tools": true,
+                  "tool_search": <span class="b">false</span>},
+ "constraints": {"max_input_tokens": 200000,
+                 "max_output_tokens": 64000,
+                 "supported_params": ["temperature", "top_p",
+                                      "max_tokens", "stop"]},
+ "pricing": {"input_usd_per_m": <span class="b">1.10</span>,
+             "output_usd_per_m": 5.50,
+             "cached_input_usd_per_m": 0.11},
+ "attributes": {"inference_geo": "eu"}}
+
+<span class="c">// Anthropic direct: tool_search true, input 1.00</span>
+<span class="c">// trimmed, simplified</span></pre>
       <ul class="list tight">
-        <li>Names, prices and capabilities per route. Not per model.</li>
-        <li>Agents read it: which flags a model takes, in which combination. Thinking, effort levels, per wire API.</li>
-        <li>Allow-listing needs it: aliases and families. <span class="mono">o3-2025-04-16</span> → <span class="mono">o3</span>.</li>
-        <li>Pricing needs it: rates vary per route, region, service tier and context size.</li>
+        <li><strong>Wire API:</strong> per provider, per model. On Bedrock and Vertex, it's per model.</li>
+        <li><strong>Pricing:</strong> per model, per route, region, service tier, context size, date, …</li>
+        <li><strong>Capabilities:</strong> which params, which features</li>
+        <li><strong>Allow-list:</strong> <span class="mono">model</span> ties routes to one model</li>
         <li>It ages. Models ship every month.</li>
       </ul>
-      <div class="stack">
-        <div class="card bar">
-          <p class="k">One model, three routes</p>
-          <p class="mono" style="font-size:22px; line-height:1.8">claude-haiku-4-5 <span class="dim">· Anthropic</span><br>us.anthropic.claude-haiku-4-5-…-v1:0 <span class="dim">· Bedrock US</span><br><span class="hl">eu.anthropic.claude-haiku-4-5-…-v1:0</span> <span class="dim">· Bedrock EU, other price</span></p>
-        </div>
-        <div class="card bar-v bar">
-          <p class="k">Allow-list matching</p>
-          <p class="mono" style="font-size:24px; line-height:1.8">exact<br>strip the region prefix<br>longest-prefix family</p>
-        </div>
-      </div>
     </div>
   </div>
   <aside class="notes"><ul>
-    <li>Same model, different features per route</li>
+    <li>Real entry: Haiku 4.5 on Bedrock EU</li>
+    <li>Same model, different price and features per route</li>
+    <li>Allow-list: exact, strip region prefix, family</li>
     <li>Ask the catalog</li>
   </ul></aside>
 </section>
