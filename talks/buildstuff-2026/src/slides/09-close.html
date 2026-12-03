@@ -1,0 +1,90 @@
+
+<!-- ===================== 05 SHOULD YOU BUILD ONE ===================== -->
+
+<section class="slide divider" data-sec="Build or buy" data-depth="0" data-at="34" aria-label="Section 5">
+  <p class="idx">Part 4 · Back up</p>
+  <h2 class="h">So, should you<br><span class="outline">build one?</span></h2>
+  <p class="q">We had the what, the why and the how. Now the decision.</p>
+</section>
+
+
+<section class="slide content" aria-label="What building one takes">
+  <p class="eyebrow">If you build it</p>
+  <h2 class="h">What you sign up for</h2>
+  <div class="area top-l">
+    <div class="cols">
+      <div class="card bar">
+        <p class="k">A stream writer</p>
+        <p>Tees, buffers and parses several wire formats, and decides whether it may still withhold bytes from the client. Ours is about 800 lines on its own.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">Tests against hosts you don't control</p>
+        <p>Recorded contract tests on every PR, live tests every night. When a provider changes the format, someone updates the codec and its fixtures.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">A catalog that follows the vendors</p>
+        <p>New models every month, prices and deprecations per route. We run a bot for it, and the bot needs upkeep too.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">Models from docs alone</p>
+        <p>We support Bedrock model families we cannot enable in our own AWS account. The wire shapes come from the API reference.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>None of this is a one-off.</strong> It is a team, permanently.</p>
+  <aside class="notes"><ul>
+    <li>Takeaway 4</li>
+    <li>Cards: last 30 minutes</li>
+  </ul></aside>
+</section>
+
+
+<section class="slide content" aria-label="Per persona">
+  <p class="eyebrow">Build, buy or self-host · per situation</p>
+  <h2 class="h">It depends on who you are</h2>
+  <div class="area top-l">
+    <table class="grid persona">
+      <thead><tr><th>You are</th><th>You mostly need</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>A small team<span class="v">one or two providers</span></td><td>Keys out of the apps, a spend limit</td><td><span class="pill ok">buy or self-host</span> <span class="small">an open-source proxy is enough</span></td></tr>
+        <tr><td>A platform team<span class="v">many teams, many providers</span></td><td>Cost per team, allow-lists, one base URL for everyone</td><td><span class="pill ok">buy or self-host</span> <span class="small">build only the glue</span></td></tr>
+        <tr><td>A regulated enterprise<span class="v">data stays in your cloud</span></td><td>Per-user identity, audit, tools that act as the user</td><td><span class="pill cy">self-host</span> <span class="small">or a vendor that deploys into your account</span></td></tr>
+        <tr><td>An AI platform vendor<span class="v">the gateway is your product</span></td><td>All of the above, for your customers</td><td><span class="pill meh">build</span> <span class="small">and staff it for good</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot-note"><strong>The real question:</strong> who updates the catalog, operates the gateway and reconciles the bill. You, or the vendor?</p>
+  <aside class="notes"><ul>
+    <li>We are last row; was wrong on commodity</li>
+    <li>Don't build stream writer</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Checklist">
+  <p class="eyebrow">Whatever you pick</p>
+  <h2 class="h">Five tests before you commit</h2>
+  <div class="area top-l">
+    <div class="rows">
+      <div class="row"><span class="n">01</span><span class="t">Replay one stream</span><span class="d">API coverage: does it pass the provider's API through, or quietly rewrite it?</span></div>
+      <div class="row"><span class="n">02</span><span class="t">Compare two routes</span><span class="d">Catalog: same model, two providers. Right name, price, features?</span></div>
+      <div class="row"><span class="n">03</span><span class="t">Revoke one user's grant</span><span class="d">Identity: does the agent lose access, or run on a service account?</span></div>
+      <div class="row"><span class="n">04</span><span class="t">Re-list after consent</span><span class="d">Tools: does your client see the new tools without a restart?</span></div>
+      <div class="row"><span class="n">05</span><span class="t">Reconcile one invoice</span><span class="d">Cost: does its number match the provider's bill?</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Takeaway 3</li>
+    <li>Leave up for photos</li>
+    <li>Thanks, questions at 40:00</li>
+  </ul></aside>
+</section>
+
+<section class="slide title" data-nochrome data-at="40" aria-label="Thanks">
+  <p class="meta-top">Build Stuff 2026 · Vilnius</p>
+  <h1 class="h">Thanks.<br><span class="outline">Questions?</span></h1>
+  <p class="who" style="margin-top:70px">Johannes Brüderl <span>· Principal Software Engineer · Redpanda Data</span></p>
+  <p class="mono hl" style="margin-top:28px;font-size:30px">github.com/birdayz</p>
+  <aside class="notes"><ul>
+    <li>Backup: matrix, gateways, Bedrock, anatomy</li>
+  </ul></aside>
+</section>

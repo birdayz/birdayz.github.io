@@ -104,6 +104,10 @@ Key things the tone agent should check:
 
 Optionally, before the tone iterations, run 5 parallel reviewer agents (different personas: SRE, platform eng, backend dev, tech writer, infra eng) to assess technical accuracy, practical value, completeness, writing quality, and originality on a 1-10 scale. Target 9+ on practical value and writing quality. Iterate on feedback until scores stabilize. Then do the tone iterations last.
 
+## Talks
+
+Slide decks live in `talks/<name>/` (sources, fonts, `build.py`). `python3 talks/<name>/build.py` writes one self-contained `static/talks/<name>/index.html`, served at `nerden.de/talks/<name>/`. Commit the built file; CI only runs Hugo. For a new talk, copy an existing deck directory and replace `src/slides/`.
+
 ## Content
 
 Posts go in `content/`. Hugo frontmatter with title, date, draft, tags. Set `draft: true` until explicitly told to publish.

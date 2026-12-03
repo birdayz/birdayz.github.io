@@ -1,0 +1,42 @@
+
+<!-- ===================== DEEP DIVE ===================== -->
+
+<section class="slide dive" data-sec="Deep dive" data-depth="0" data-at="6" aria-label="Deep dive">
+  <div class="dive-line"></div>
+  <p class="idx">Part 3 · How</p>
+  <h2 class="h">Now the<br><span class="outline">deep dive</span></h2>
+  <ol class="sonar">
+    <li><span>01</span>LLM provider APIs</li>
+    <li><span>02</span>Model catalogs</li>
+    <li><span>03</span>MCP and tools</li>
+    <li><span>04</span>Cost</li>
+    <li class="up"><span>↑</span>Then back up: should you build one?</li>
+  </ol>
+  <aside class="notes"><ul>
+    <li>Technical from here; depth gauge</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" data-depth="0.5" aria-label="Four APIs">
+  <p class="eyebrow">The gateway</p>
+  <h2 class="h">Four APIs to implement</h2>
+  <div class="area top-xl">
+    <div class="cols c4 apis">
+      <div class="card bar"><p class="k">01</p><h3>LLM API</h3><p>Reverse proxy to the LLM providers. Many wire APIs.</p>
+        <div class="adopt g" data-step="1" style="--w:100%"><span class="lab">Adoption · massive</span><span class="track"><span class="fill"></span></span></div></div>
+      <div class="card bar"><p class="k">02</p><h3>MCP API</h3><p>The data integration layer. Tools for agents. JSON-RPC over HTTP and SSE.</p>
+        <div class="adopt g" data-step="1" style="--w:92%"><span class="lab">Adoption · massive</span><span class="track"><span class="fill"></span></span></div></div>
+      <div class="card bar-v bar"><p class="k">03</p><h3>A2A API</h3><p>Most popular standard to expose agents. No clear winner yet.</p>
+        <div class="adopt w" data-step="2" style="--w:30%"><span class="lab">Adoption · lagging</span><span class="track"><span class="fill"></span></span></div></div>
+      <div class="card bar-v bar"><p class="k">04</p><h3>Management</h3><p>API of the AI gateway itself, to manage it.</p>
+        <div class="adopt na" data-step="1"><span class="lab">Adoption · just us</span><span class="track"></span></div></div>
+    </div>
+  </div>
+  <p class="foot-note" data-step="3"><strong>Honorable mentions:</strong> AG-UI and others. Agent protocols are far from settled.</p>
+  <aside class="notes"><ul>
+    <li>LLM and MCP get the time</li>
+    <li>Click: LLM and MCP: massive adoption</li>
+    <li>Click: A2A lagging, no winner</li>
+    <li>Click: AG-UI, others</li>
+  </ul></aside>
+</section>

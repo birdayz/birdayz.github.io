@@ -1,0 +1,511 @@
+
+<!-- ===================== 01 LLM PROVIDER APIS ===================== -->
+
+<section class="slide divider" data-sec="01 LLM APIs" data-depth="1" data-at="7" aria-label="Section 1">
+  <p class="idx">Deep dive · 01 / 04</p>
+  <h2 class="h">LLM provider API<br><span class="outline">deep dive</span></h2>
+  <p class="q">Providers, wire APIs, and the conventions around them.</p>
+</section>
+
+<section class="slide content" aria-label="API landscape">
+  <p class="eyebrow">LLM API</p>
+  <h2 class="h">The most important protocols</h2>
+  <div class="area top-l">
+    <div class="cols c4">
+      <div class="card bar">
+        <p class="k">OpenAI</p>
+        <p><strong>Chat Completions</strong><br><span class="mono dim">/v1/chat/completions</span></p>
+        <p><strong>Responses</strong><br><span class="mono dim">/v1/responses</span></p>
+        <p class="small dim">Two native APIs. Responses is the one OpenAI recommends for new work.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">Anthropic</p>
+        <p><strong>Messages</strong><br><span class="mono dim">/v1/messages</span></p>
+        <p><strong>Chat Completions</strong><br><span class="mono dim">/v1/chat/completions</span></p>
+        <p class="small dim">No prompt caching on compat. Anthropic: not for production use.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">Google</p>
+        <p><strong>generateContent</strong><br><span class="mono dim">/v1beta/models/{m}:generateContent</span></p>
+        <p><strong>Chat Completions</strong><br><span class="mono dim">/v1beta/openai/chat/completions</span></p>
+        <p class="small dim">The model is in the URL, not the body.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">AWS Bedrock</p>
+        <p><strong>Invoke · Converse</strong><br><span class="mono dim">/model/{id}/invoke · /converse</span></p>
+        <p><strong>Messages</strong> <span class="dim small">some models</span></p>
+        <p><strong>Chat Completions · Responses</strong><br><span class="mono dim">/openai/v1/…</span></p>
+        <p class="small dim">Support varies per model. Two hosts.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note">Other providers (have to) use one of these.</p>
+  <aside class="notes"><ul>
+    <li>Native APIs, OpenAI-compat, cloud layers</li>
+    <li>Compat is not OpenAI: Anthropic compat has no caching</li>
+    <li>Takeaway 1</li>
+  </ul></aside>
+</section>
+
+
+<section class="slide content" aria-label="Provider vs wire API">
+  <p class="eyebrow">Core abstractions</p>
+  <h2 class="h">Provider vs. wire API</h2>
+  <div class="area top-l">
+    <svg class="nm" viewBox="0 0 1680 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <text class="hk" x="60" y="40">PROVIDER</text>
+      <text class="hs" x="60" y="80">Credentials, models, prices, quirks</text>
+      <text class="hk" x="1220" y="40">WIRE PROTOCOL</text>
+      <text class="hs" x="1220" y="80">What goes over the wire</text>
+      <rect class="nd" x="60" y="125" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#f4f4f5" x="60" y="133" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="163">OpenAI</text>
+      <rect class="nd" x="60" y="195" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#9aa3b5" x="60" y="203" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="233">OpenAI-compatible</text>
+      <rect class="nd" x="60" y="265" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#8b5cf6" x="60" y="273" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="303">Fireworks</text>
+      <rect class="nd" x="60" y="335" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#ff9900" x="60" y="343" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="373">AWS Bedrock</text>
+      <rect class="nd" x="60" y="405" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#d97757" x="60" y="413" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="443">Anthropic</text>
+      <rect class="nd" x="60" y="475" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#34a853" x="60" y="483" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="513">Vertex AI</text>
+      <rect class="nd" x="60" y="545" width="400" height="56" rx="6"/>
+      <rect class="sw" style="--c:#4796e3" x="60" y="553" width="6" height="40" rx="3"/>
+      <text class="nt" x="84" y="583">Google Gemini</text>
+      <rect class="nd" x="1220" y="125" width="400" height="56" rx="6"/>
+      <text class="nt" x="1244" y="163">Responses</text>
+      <rect class="nd" x="1220" y="230" width="400" height="56" rx="6"/>
+      <text class="nt" x="1244" y="268">Chat Completions</text>
+      <rect class="nd" x="1220" y="335" width="400" height="56" rx="6"/>
+      <text class="nt" x="1244" y="373">Converse</text>
+      <rect class="nd" x="1220" y="440" width="400" height="56" rx="6"/>
+      <text class="nt" x="1244" y="478">Messages</text>
+      <rect class="nd" x="1220" y="545" width="400" height="56" rx="6"/>
+      <text class="nt" x="1244" y="583">generateContent</text>
+      <g class="pv" data-step="1">
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 258, 1220 258"/>
+      <rect class="ol" style="--c:#f4f4f5" x="60" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="2">
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 258, 1220 258"/>
+      <rect class="ol" style="--c:#9aa3b5" x="60" y="195" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="3">
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 468, 1220 468"/>
+      <rect class="ol" style="--c:#8b5cf6" x="60" y="265" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="440" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="4">
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 363, 1220 363"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 468, 1220 468"/>
+      <rect class="ol" style="--c:#ff9900" x="60" y="335" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="335" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="440" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="5">
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 468, 1220 468"/>
+      <rect class="ol" style="--c:#d97757" x="60" y="405" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="440" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="6">
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 573, 1220 573"/>
+      <rect class="ol" style="--c:#34a853" x="60" y="475" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="440" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="545" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="7">
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 573, 1220 573"/>
+      <rect class="ol" style="--c:#4796e3" x="60" y="545" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="230" width="400" height="56" rx="6"/>
+      <rect class="ol w" x="1220" y="545" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="8">
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 363, 1220 363"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 573, 1220 573"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 573, 1220 573"/>
+      </g>
+      <g class="pv" data-step="9">
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 153, 1220 153"/>
+      <rect class="ol" x="1220" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#f4f4f5" x="60" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#9aa3b5" x="60" y="195" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#8b5cf6" x="60" y="265" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#ff9900" x="60" y="335" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="10">
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 258, 1220 258"/>
+      <rect class="ol" x="1220" y="230" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#f4f4f5" x="60" y="125" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#9aa3b5" x="60" y="195" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#8b5cf6" x="60" y="265" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#ff9900" x="60" y="335" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#d97757" x="60" y="405" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#4796e3" x="60" y="545" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="11">
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 363, 1220 363"/>
+      <rect class="ol" x="1220" y="335" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#ff9900" x="60" y="335" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="12">
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 468, 1220 468"/>
+      <rect class="ol" x="1220" y="440" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#8b5cf6" x="60" y="265" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#ff9900" x="60" y="335" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#d97757" x="60" y="405" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#34a853" x="60" y="475" width="400" height="56" rx="6"/>
+      </g>
+      <g class="pv" data-step="13">
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 573, 1220 573"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 573, 1220 573"/>
+      <rect class="ol" x="1220" y="545" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#34a853" x="60" y="475" width="400" height="56" rx="6"/>
+      <rect class="ol" style="--c:#4796e3" x="60" y="545" width="400" height="56" rx="6"/>
+      </g>
+      <g data-step="14">
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#f4f4f5" d="M460 153 C 840 153, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#9aa3b5" d="M460 223 C 840 223, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#8b5cf6" d="M460 293 C 840 293, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 153, 1220 153"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 363, 1220 363"/>
+      <path class="e hi" style="--c:#ff9900" d="M460 363 C 840 363, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#d97757" d="M460 433 C 840 433, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 468, 1220 468"/>
+      <path class="e hi" style="--c:#34a853" d="M460 503 C 840 503, 840 573, 1220 573"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 258, 1220 258"/>
+      <path class="e hi" style="--c:#4796e3" d="M460 573 C 840 573, 840 573, 1220 573"/>
+      </g>
+    </svg>
+  </div>
+  <aside class="notes"><ul>
+    <li>Provider (config) vs wire protocol (code)</li>
+    <li>OpenAI-compat: label for vLLM, Ollama, DeepSeek</li>
+    <li>Fireworks: three native protocols</li>
+    <li>Bedrock: four protocols, second host Mantle</li>
+    <li>Anthropic: Messages; no Responses</li>
+    <li>Vertex: publisher in path decides</li>
+    <li>Gemini API: same models as Vertex</li>
+    <li>Seven providers, five protocols</li>
+    <li>Click: reverse, who speaks what</li>
+    <li>Responses: OpenAI, compat, Fireworks, Bedrock</li>
+    <li>Chat Completions: all but Vertex</li>
+    <li>Converse: Bedrock only</li>
+    <li>Messages: Anthropic, Bedrock, Vertex, Fireworks</li>
+    <li>generateContent: Google only</li>
+    <li>Provider: creds, prices, five auth schemes</li>
+    <li>Protocol: proxy, usage, errors, translation</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Routing">
+  <p class="eyebrow">First design question</p>
+  <h2 class="h">How does a client pick the provider?</h2>
+  <div class="area top-l">
+    <div class="cols c3">
+      <div class="card bar-b bar" data-step="1">
+        <p class="k">In the body</p>
+        <pre class="code" style="font-size:21px">{"model": "<span class="b">anthropic/</span>claude-…"}</pre>
+        <p style="margin-top:20px">Popular early on: just change the model string. But the proxy parses every body, and a routing decision lives inside a provider-specific structure.</p>
+      </div>
+      <div class="card bar" data-step="2">
+        <p class="k">In a header</p>
+        <pre class="code" style="font-size:21px"><span class="p">X-Provider</span>: my-anthropic</pre>
+        <p style="margin-top:20px">Out of band, clean for the proxy. But not every client lets you set custom headers.</p>
+      </div>
+      <div class="card bar-g bar glow" data-step="3">
+        <p class="k">In the path · what we do</p>
+        <pre class="code" style="font-size:21px">/llm/v1/providers/<span class="s">my-anthropic</span></pre>
+        <p style="margin-top:20px">Every client lets you set a base URL. Visible to the user, trivial to configure.</p>
+      </div>
+    </div>
+    <div class="mount" data-step="4">
+      <div class="u"><span class="mnt">https://gateway.example.com/llm/v1/providers/my-anthropic</span><span class="app">/v1/messages</span></div>
+      <div class="mlab"><span class="l1">the mount · owned by the gateway</span><span class="l3">behind the mount · owned by the provider code</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>First decision, hard to change</li>
+    <li>Body, header, path: path wins</li>
+    <li>Click 4: provider gets a mount</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="The /v1 mystery">
+  <p class="eyebrow">Paths · sounds trivial, is not</p>
+  <h2 class="h">The <span class="mono hl" style="font-size:.9em">/v1</span> mystery</h2>
+  <div class="area top-l">
+    <div class="err">
+      <p class="lab">Have you seen this one?</p>
+      <div class="u">POST …/providers/my-anthropic<span class="bad">/v1/v1</span>/messages</div>
+      <div class="u bad">404 Not Found <span class="dim small">from api.anthropic.com</span></div>
+    </div>
+    <div class="legend" data-step="1" style="margin-top:40px"><span class="l1">base URL you give the SDK</span><span class="l3">path the SDK appends</span></div>
+    <div class="urls" style="margin-top:26px">
+      <div data-step="1">
+        <p class="lab">OpenAI SDK · <span class="hl">/v1</span> is part of the base URL</p>
+        <div class="u"><span class="mnt">https://api.openai.com/v1</span><span class="app">/chat/completions</span></div>
+      </div>
+      <div data-step="2">
+        <p class="lab">Anthropic SDK · bare base URL, the SDK appends <span class="hl">/v1</span></p>
+        <div class="u"><span class="mnt">https://api.anthropic.com</span><span class="app">/v1/messages</span></div>
+      </div>
+      <div data-step="3">
+        <p class="lab" style="color:var(--bad)">There it is · a /v1 in the base URL, to "look like OpenAI"</p>
+        <div class="u"><span class="mnt">…/providers/my-anthropic/v1</span><span class="app">/v1/messages</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Hands: seen /v1/v1 404?</li>
+    <li>Click 1, OpenAI: /v1 in base URL</li>
+    <li>Click 2, Anthropic: SDK adds /v1</li>
+    <li>Click 3: user adds /v1; upstream 404, not ours</li>
+    <li>/llm/v1 is our own version</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="/v1/v1 issues">
+  <p class="eyebrow">Paths · you are not alone</p>
+  <h2 class="h"><span class="mono hl" style="font-size:.9em">/v1/v1</span> in the wild</h2>
+  <div class="area top-l">
+    <div class="issues">
+      <a class="iss" data-step="1" href="https://github.com/ChatGPTNextWeb/NextChat/issues/4599" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>NextChat <span class="dim">#4599</span></p><p class="it">Groq: <code>POST <wbr>/openai<wbr>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p></a>
+      <a class="iss" data-step="1" href="https://github.com/cline/cline/issues/974" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>cline <span class="dim">#974</span></p><p class="it"><code>"path":"<wbr>/v1<wbr>/v1<wbr>/messages","status":404</code></p></a>
+      <a class="iss" data-step="1" href="https://github.com/cline/cline/issues/15561" target="_blank" rel="noopener"><p class="ir"><span class="st open"></span>cline <span class="dim">#15561</span></p><p class="it">VS Code: <code>/v1<wbr>/v1<wbr>/messages</code> 404. CLI: 200</p></a>
+      <a class="iss red" data-step="1" href="https://github.com/BerriAI/litellm/issues/3346" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>litellm <span class="dim">#3346</span></p><p class="it">Cloudflare AI Gateway: <code>POST <wbr>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p><p class="hk">dedupes /v1</p></a>
+      <a class="iss red" data-step="1" href="https://github.com/BerriAI/litellm/issues/23106" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>litellm <span class="dim">#23106</span></p><p class="it">Fireworks: <code>/v1<wbr>/v1<wbr>/accounts<wbr>/…<wbr>/models</code></p><p class="hk">strips trailing /v1</p></a>
+      <a class="iss red" data-step="1" href="https://github.com/BerriAI/litellm/issues/36956" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>litellm <span class="dim">#36956</span></p><p class="it">Anthropic: <code>/v1<wbr>/v1<wbr>/messages</code>, sibling providers dedupe</p><p class="hk">dedupes /v1</p></a>
+      <a class="iss red" data-step="2" href="https://github.com/CherryHQ/cherry-studio/issues/14808" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>cherry-studio <span class="dim">#14808</span></p><p class="it">Sends requests to <code>/v1<wbr>/v1<wbr>/messages</code></p><p class="hk">strips trailing version</p></a>
+      <a class="iss red" data-step="2" href="https://github.com/CherryHQ/cherry-studio/issues/97" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>cherry-studio <span class="dim">#97</span></p><p class="it">Anthropic has an extra <code>/v1</code></p><p class="hk">regex strips /v1</p></a>
+      <a class="iss red" data-step="2" href="https://github.com/QuantumNous/new-api/issues/126" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>new-api <span class="dim">#126</span></p><p class="it">Groq: <code>POST <wbr>/openai<wbr>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p><p class="hk">trims /v1 per host</p></a>
+      <a class="iss" data-step="2" href="https://github.com/chatwoot/chatwoot/issues/15902" target="_blank" rel="noopener"><p class="ir"><span class="st open"></span>chatwoot <span class="dim">#15902</span></p><p class="it">Proxy <code>…<wbr>/v1</code> becomes <code>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p></a>
+      <a class="iss red" data-step="2" href="https://github.com/songquanpeng/one-api/issues/717" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>one-api <span class="dim">#717</span></p><p class="it">Cloudflare: <code>POST <wbr>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p><p class="hk">trims /v1 for Cloudflare</p></a>
+      <a class="iss red" data-step="2" href="https://github.com/songquanpeng/one-api/issues/598" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>one-api <span class="dim">#598</span></p><p class="it">Cloudflare AI Gateway proxy: <code>/v1<wbr>/v1</code></p><p class="hk">trims /v1 for Cloudflare</p></a>
+      <a class="iss red" data-step="3" href="https://github.com/continuedev/continue/issues/713" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>continue <span class="dim">#713</span></p><p class="it">LM Studio: <code>POST <wbr>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p><p class="hk">adds /v1 if missing</p></a>
+      <a class="iss" data-step="3" href="https://github.com/Kilo-Org/kilocode/issues/2384" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>kilocode <span class="dim">#2384</span></p><p class="it">Custom base URL: <code>POST <wbr>/v1<wbr>/v1<wbr>/responses</code></p></a>
+      <a class="iss" data-step="3" href="https://github.com/RooCodeInc/Roo-Code/issues/8282" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>Roo-Code <span class="dim">#8282</span></p><p class="it">Custom URL: <code>/v1</code> stacked, <code>/v1<wbr>/v1</code></p></a>
+      <a class="iss" data-step="3" href="https://github.com/maximhq/bifrost/issues/6562" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>bifrost <span class="dim">#6562</span></p><p class="it">base_url <code>…<wbr>/v1</code> gives <code>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p></a>
+      <a class="iss" data-step="3" href="https://github.com/maximhq/bifrost/issues/517" target="_blank" rel="noopener"><p class="ir"><span class="st closed"></span>bifrost <span class="dim">#517</span></p><p class="it">Docs example yields <code>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p></a>
+      <a class="iss" data-step="3" href="https://github.com/symfony/recipes/issues/1630" target="_blank" rel="noopener"><p class="ir"><span class="st open"></span>recipes <span class="dim">#1630</span></p><p class="it">Recipe base URL gives <code>/v1<wbr>/v1<wbr>/chat<wbr>/completions</code></p></a>
+    </div>
+    <i class="rm" data-step="4"></i>
+  </div>
+  <p class="foot-note" data-step="4"><span class="hl-b">Red:</span> papered over it. Strip, dedupe or special-case <span class="mono">/v1</span>.</p>
+  <aside class="notes"><ul>
+    <li>Let them read. 18 real /v1/v1 bugs</li>
+    <li>Click: more</li>
+    <li>Click: more</li>
+    <li>Click: half papered over it</li>
+    <li>Cloudflare URL is correct, clients are wrong</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Do it properly">
+  <p class="eyebrow">Paths · do it properly</p>
+  <h2 class="h">Trimming <span class="mono hl" style="font-size:.9em">/v1/v1</span> is a hack</h2>
+  <div class="area top-l">
+    <div class="legend"><span class="l1">base URL</span><span class="l2">upstream URL</span><span class="l3">appended by the SDK · never touched</span></div>
+    <div class="swap" data-step="1">
+      <p class="sk">OpenAI SDK</p>
+        <span class="sl">base URL</span><span class="u"><span class="mnt">…/providers/my-openai</span><span class="app">/chat/completions</span></span>
+        <span class="sl">upstream URL</span><span class="u"><span class="up">https://api.openai.com/v1</span><span class="app">/chat/completions</span></span>
+    </div>
+    <div class="swap" data-step="2">
+      <p class="sk">Anthropic SDK</p>
+        <span class="sl">base URL</span><span class="u"><span class="mnt">…/providers/my-anthropic</span><span class="app">/v1/messages</span></span>
+        <span class="sl">upstream URL</span><span class="u"><span class="up">https://api.anthropic.com</span><span class="app">/v1/messages</span></span>
+    </div>
+    <div class="decree" data-step="3">
+      <p class="dk">For now and forever</p>
+      <p><span class="t1">Base URL</span> what the user types into the provider's official SDK.</p>
+      <p><span class="t2">Upstream URL</span> where the gateway sends it. Whatever the SDK adds after the base URL gets appended.</p>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Workaround: strip /v1; breaks again</li>
+    <li>Two things called "base URL"</li>
+    <li>Click 1, OpenAI: type ours, SDK appends</li>
+    <li>Click 2, Anthropic: same, /v1 other side</li>
+    <li>Click 3: base URL = typed; upstream URL = destination</li>
+    <li>Provider derives upstream from config + protocol</li>
+    <li>If asked: one slash at join</li>
+  </ul></aside>
+</section>
+
+
+
+
+
+<section class="slide content" aria-label="Bedrock">
+  <p class="eyebrow">Cloud providers</p>
+  <h2 class="h">Bedrock: any model, model-specific everything</h2>
+  <div class="area top-l">
+    <div class="cols c-55">
+      <ul class="list tight">
+        <li>Models from many vendors: Anthropic, Meta, Mistral, Amazon, OpenAI.</li>
+        <li>Per model: which path, which wire API, which features. Routing is per model.</li>
+        <li>Two services on two hosts, with different SigV4 signing names. Sign for the wrong one and you get a signature mismatch.</li>
+        <li>Auth: SigV4 with IAM credentials, workload identity, or Bedrock API keys.</li>
+        <li>So for Bedrock, the gateway does read the model from the body, to pick the host and the signing name.</li>
+      </ul>
+      <div class="stack">
+        <div class="card bar">
+          <p class="k">bedrock-runtime</p>
+          <p class="mono" style="font-size:23px">/model/{id}/invoke<br>/model/{id}/converse<br>/openai/v1/chat/completions</p>
+          <p class="small dim" style="margin-top:10px">signs as <span class="mono hl">bedrock</span></p>
+        </div>
+        <div class="card bar-v bar">
+          <p class="k">bedrock-mantle</p>
+          <p class="mono" style="font-size:23px">/openai/v1/chat/completions<br>/openai/v1/responses</p>
+          <p class="small dim" style="margin-top:10px">signs as <span class="mono hl-v">bedrock-mantle</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Bedrock: marketplace, per-model rules</li>
+    <li>No rule, only exceptions</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Wire APIs">
+  <p class="eyebrow">Wire APIs</p>
+  <h2 class="h">Every wire API, every variation</h2>
+  <div class="area top-l">
+    <div class="cols c-55">
+      <ul class="list tight">
+        <li><strong>Read:</strong> model, usage, finish reason. Extract what you need.</li>
+        <li><strong>Change a little:</strong> only where you must.</li>
+        <li><strong>Errors:</strong> in the exact shape of the upstream. A guardrail block must look like the provider's own error, or the SDK chokes.</li>
+        <li><strong>Streams:</strong> SSE events, a chunked JSON array, binary event-stream frames. Final usage sits at the end.</li>
+      </ul>
+      <pre class="code" style="font-size:23px"><span class="c">// a guardrail block, Anthropic Messages</span>
+{"type": "error",
+ "error": {"type": "<span class="p">invalid_request_error</span>",
+           "message": "Blocked by policy"}}
+
+<span class="c">// the same block, OpenAI Chat Completions</span>
+{"error": {"type": "<span class="p">invalid_request_error</span>",
+           "code": "content_policy",
+           "message": "Blocked by policy"}}
+
+<span class="c">// simplified</span></pre>
+    </div>
+  </div>
+  <p class="foot-note"><strong>Look like the upstream.</strong> Do not impose your own rules. Compatibility is the product.</p>
+  <aside class="notes"><ul>
+    <li>Passthrough still needs every protocol</li>
+    <li>Usage: OpenAI opt-in, Anthropic split, Gemini JSON array</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Translation and fallback">
+  <p class="eyebrow">Built on wire APIs</p>
+  <h2 class="h">Translation and fallback</h2>
+  <div class="area top-l">
+    <div class="cols">
+      <div class="card bar">
+        <p class="k">Translation</p>
+        <h3>One wire API in, another out</h3>
+        <p>A Chat Completions client on a model that only speaks Messages.</p>
+        <p class="dim">Lossy by nature: prompt caching, thinking blocks and encrypted reasoning have no clean equivalent.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">Fallback</p>
+        <h3>Another provider when one fails</h3>
+        <p>Retry or fail over across providers and models in a group. Safe only before the first byte reached the client.</p>
+        <p class="dim">State does not always carry: we probe per host pair whether host B accepts host A's encrypted reasoning.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>Both need the wire API model.</strong> That is why the abstraction exists.</p>
+  <aside class="notes"><ul>
+    <li>Fallback needs translation</li>
+    <li>Reasoning probe: A then B, compare tokens</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Testing">
+  <p class="eyebrow">Testing</p>
+  <h2 class="h">How we test against providers</h2>
+  <div class="area top-l">
+    <div class="cols c3">
+      <div class="card bar-g bar">
+        <p class="k">Primary · every PR</p>
+        <h3>Contract tests</h3>
+        <p>Replay recorded provider exchanges. Every wire format × every host, unary and streamed: <strong>90 cells</strong>. Fast and offline.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">Confirmation · every night</p>
+        <h3>Live tests</h3>
+        <p>The real hosts. The only real proof, but slow, costly and flaky: 500s, quotas, throttling. Bad for iteration, so not in PR CI.</p>
+        <p class="dim small">A reviewed live answer becomes the next fixture.</p>
+      </div>
+      <div class="card bar-b bar">
+        <p class="k">The worst</p>
+        <h3>Caching</h3>
+        <p>Prompt caching needs warm-up requests and TTLs, and a hit is not guaranteed. Hard to record, hard to assert.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Providers change without notice</li>
+    <li>Live tests 03:00 UTC</li>
+  </ul></aside>
+</section>
+

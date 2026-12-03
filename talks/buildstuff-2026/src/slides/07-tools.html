@@ -1,0 +1,275 @@
+
+<!-- ===================== 03 WHO IS THE AGENT ACTING AS ===================== -->
+
+<section class="slide divider" data-sec="03 MCP" data-depth="3" data-at="19" aria-label="Section 3">
+  <p class="idx">Deep dive · 03 / 04</p>
+  <h2 class="h">MCP is harder<br><span class="outline">than it looks</span></h2>
+  <p class="q">One example end to end: tool lists that depend on who is calling, and clients that are not ready for it.</p>
+</section>
+
+<section class="slide content" aria-label="Two principals">
+  <p class="eyebrow">Identity</p>
+  <h2 class="h">Two principals per request</h2>
+  <div class="area">
+    <div class="cols c-55">
+      <ul class="list tight">
+        <li>The request carries the agent's service account <strong>and</strong> the human it acts for. Keep both or lose attribution.</li>
+        <li>Authorize the human. Record each cost against both: which agent spent it, for whom.</li>
+        <li>Tool calls use the human's credentials, not the agent's.</li>
+      </ul>
+      <div class="stack">
+        <pre class="code" style="font-size:24px"><span class="k">Authorization</span>: Bearer <span class="p">&lt;agent SA JWT&gt;</span>
+<span class="k">acting for</span>:    <span class="s">user A</span>  <span class="c">← verified delegation</span></pre>
+        <div class="card bar glow">
+          <p class="k">Gateway</p>
+          <p class="mono" style="font-size:24px; line-height:1.8">authz  <span class="dim">→</span> user A's permissions<br>spend  <span class="dim">→</span> one cost, both identities<br>tools  <span class="dim">→</span> user A's token, from the vault</p>
+        </div>
+        <p class="small dim" style="margin:0">A shared service account makes every audit question unanswerable: who did this, and were they allowed to?</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Authorize the human, not the agent</li>
+    <li>Setup: tools depend on caller</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Token vault">
+  <p class="eyebrow">Identity</p>
+  <h2 class="h">Two logins, and a vault</h2>
+  <div class="area top-l">
+    <div class="flow">
+      <div class="step" data-step="1"><p class="t">1 · Into the gateway</p><p>Company SSO. Now the gateway knows who you are. Jira and GitHub do not.</p></div>
+      <div class="step" data-step="2"><p class="t">2 · Into the remote service</p><p>OAuth consent with Jira, GitHub, Salesforce. A different identity provider, a different token.</p></div>
+      <div class="step good" data-step="3"><p class="t">3 · Token vault</p><p>Stores the remote token per user and connection. Encrypted with a cloud KMS, refreshed on demand.</p></div>
+      <div class="step" data-step="4"><p class="t">4 · Every call</p><p>The gateway looks up the caller's token and injects it. The agent never sees it.</p></div>
+    </div>
+  </div>
+  <p class="foot-note" data-step="5"><strong>Everyone building this ends up with a token vault.</strong> The login to the gateway and the login to the remote service are different things, and the gateway needs both.</p>
+  <aside class="notes"><ul>
+    <li>Gateway login is not Jira access</li>
+    <li>Consent once per connection</li>
+  </ul></aside>
+</section>
+
+
+<section class="slide statement" aria-label="The myth">
+  <p class="eyebrow" style="margin-bottom:40px">A common assumption</p>
+  <h2 class="h"><span class="strike" data-step="1">“An MCP server exposes <span class="hl">these</span> tools.”</span></h2>
+  <p class="attrib" data-step="2">True for a filesystem server or a fixed API wrapper. Not for a <strong style="color:var(--ink)">connector</strong>: a server in front of another system, where the schema lives upstream.</p>
+  <aside class="notes"><ul>
+    <li>The usual picture: one server, one list</li>
+    <li>Click: strike it</li>
+    <li>Click: wrong for connectors</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Why dynamic">
+  <p class="eyebrow">Why dynamic is the right design</p>
+  <h2 class="h">A connector wants the caller's schema</h2>
+  <div class="area top-l">
+    <div class="cols">
+      <div class="card bar-b bar">
+        <p class="k">Static · one schema for everyone</p>
+        <pre class="code" style="font-size:23px">create_issue({
+  project: <span class="n">string</span>,
+  fields: [{ name: <span class="n">string</span>, value: <span class="n">string</span> }]
+})</pre>
+        <ul class="list xs" style="margin-top:18px">
+          <li class="bad">The model guesses field names and formats.</li>
+          <li class="bad">Mistakes show up as failed calls to Jira.</li>
+        </ul>
+      </div>
+      <div class="card bar-g bar">
+        <p class="k">Dynamic · this project, this caller, only fields they can see</p>
+        <pre class="code" style="font-size:23px">create_issue({
+  summary:      <span class="n">string</span>,
+  story_points: <span class="n">integer</span>,
+  customer:     <span class="s">"Acme"</span> | <span class="s">"Globex"</span>,
+  due:          <span class="n">string</span> <span class="c">// format: date</span>
+})</pre>
+        <ul class="list xs" style="margin-top:18px">
+          <li class="good">Names and types are part of the schema.</li>
+          <li class="good">Wrong shapes are rejected before Jira sees them.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>Same pattern:</strong> gRPC server reflection, OData <span class="mono">$metadata</span>. The upstream serves the schema, live, per caller.</p>
+  <aside class="notes"><ul>
+    <li>Jira: custom fields per project, per user</li>
+    <li>Static = EAV, bad</li>
+    <li>Per-caller schema is the point</li>
+  </ul></aside>
+</section>
+
+
+<section class="slide content" aria-label="Getting it wrong">
+  <p class="eyebrow">Getting it wrong</p>
+  <h2 class="h">A shared cache leaks</h2>
+  <div class="area top-l">
+    <div class="flow" style="margin-bottom:40px">
+      <div class="step"><p class="t">1 · Alice lists</p><p>The OData server fetches <span class="mono">$metadata</span> with Alice's token and caches it.</p></div>
+      <div class="step"><p class="t">2 · Bob lists</p><p>Cache hit. Bob gets the catalog built for Alice.</p></div>
+      <div class="step bad"><p class="t">3 · Leak</p><p>Bob sees Alice's tools and schemas. Calls still use Bob's token.</p></div>
+    </div>
+    <div class="cols">
+      <div class="card bar">
+        <p class="k">Reproduced</p>
+        <p>Two synthetic callers, one OData server. The fix is per-caller discovery.</p>
+      </div>
+      <div class="card bar-b bar">
+        <p class="k">Same name, different data</p>
+        <p>Colliding entity-set names without pinned overrides: one tool name returns different data per user. A policy written against that name now means something else.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Real bug, November</li>
+    <li>Data safe, catalog leaked</li>
+    <li>Name collisions: pin names</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="What the gateway does">
+  <p class="eyebrow">What we built · rolling out behind a flag</p>
+  <h2 class="h">Discover per caller, every time</h2>
+  <div class="area top-l">
+    <div class="cols c3">
+      <div class="card bar">
+        <p class="k">Every list, every call</p>
+        <h3>Live discovery</h3>
+        <p>Like gRPC reflection. A shared cache cannot represent permissions. A per-caller cache outlives a revoked one.</p>
+        <p class="dim small">Cost: one extra metadata read.</p>
+      </div>
+      <div class="card bar-g bar">
+        <p class="k">Not connected yet</p>
+        <h3>connect_account</h3>
+        <p>A reserved tool that returns the authorize link. Not an empty or broken server.</p>
+        <pre class="code" style="font-size:23px; margin-top:14px">status: token_expired
+authorize_url: https://…/oauth/
+  v1/authorize?provider=…</pre>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">Partial failure</p>
+        <h3>403 ≠ 401</h3>
+        <p>A <span class="mono">403</span> in one server's discovery drops that server's tools. A <span class="mono">401</span> still fails the turn.</p>
+        <p class="dim small">A policy denial must not look like a sign-in problem.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>Still open:</strong> tool names that stay stable when visibility changes.</p>
+  <aside class="notes"><ul>
+    <li>Merged, flagged, own prod first</li>
+    <li>OData in review</li>
+    <li>Discovery cost small vs model call</li>
+    <li>connect_account: link, sign in, vault</li>
+    <li>Now client side</li>
+  </ul></aside>
+</section>
+
+
+
+<section class="slide content" aria-label="The incident">
+  <p class="eyebrow">A real incident · our own production gateway</p>
+  <h2 class="h">OAuth worked. The agent still only saw <span class="hl">connect_account</span></h2>
+  <div class="area top-xl">
+    <div class="flow">
+      <div class="step" data-step="1"><p class="t">1 · List</p><p>A connector MCP lists only <span class="mono">connect_account</span>. Calling it returns <span class="mono">token_expired</span> and a link.</p></div>
+      <div class="step" data-step="2"><p class="t">2 · Sign in</p><p>Browser OAuth. The vault stores the token for this user.</p></div>
+      <div class="step good" data-step="3"><p class="t">3 · Check</p><p><span class="mono">connect_account</span> again: <span class="hl-g">connected, discovery succeeded.</span></p></div>
+      <div class="step bad" data-step="4"><p class="t">4 · Still stale</p><p>The host still shows one tool. A raw <span class="mono">tools/list</span> in the same session returns the real ones.</p></div>
+    </div>
+    <p class="foot-note" data-step="5" style="margin-top:56px; font-size:30px">The gateway was right. The host kept the list it fetched at startup. A fresh process saw everything.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>Walk steps</li>
+    <li>My client bad, or everyone?</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Client matrix">
+  <p class="eyebrow">Same catalog change, five clients · fake server, wire traces · tested Nov 2026</p>
+  <h2 class="h">Who picks up the new tools?</h2>
+  <div class="area top-l">
+    <table class="grid">
+      <thead><tr><th>Client</th><th>Silent change</th><th>With list_changed</th><th>ttlMs: 0</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code<span class="v">2.1.331</span></td><td><span class="pill bad">stale</span></td><td><span class="pill ok">re-lists</span> <span class="small">model sees old + new, old one rejected locally</span></td><td><span class="pill bad">ignored</span></td></tr>
+        <tr><td>OpenCode<span class="v">2.2.7</span></td><td><span class="pill bad">stale</span></td><td><span class="pill ok">re-lists</span> <span class="small">only the new tools</span></td><td><span class="pill bad">ignored</span></td></tr>
+        <tr><td>Codex<span class="v">0.162.0</span></td><td><span class="pill bad">stale</span></td><td><span class="pill bad">logs it</span> <span class="small">does not re-list</span></td><td><span class="pill bad">ignored</span></td></tr>
+        <tr><td>LangChain<span class="v">1.5.2 · mcp-adapters 0.3.2</span></td><td><span class="pill bad">stale</span></td><td><span class="pill bad">receives it</span> <span class="small">keeps the old tools</span></td><td><span class="pill na">not tested</span></td></tr>
+        <tr class="ours"><td>Our managed agent</td><td><span class="pill ok">re-lists</span> <span class="small">same turn, 10/10 runs</span></td><td><span class="pill na">not needed</span></td><td><span class="pill ok">honored</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot-note">Claude Code, Codex and OpenCode negotiated MCP 2026-07-28 for the TTL test. Recovery today: reconnect the server in Claude Code and OpenCode, a new thread in Codex.</p>
+  <aside class="notes"><ul>
+    <li>Silent: 0 of 4. Notification: 2 of 4. TTL: 0 of 3</li>
+    <li>Our agent re-lists every step</li>
+    <li>Snapshot November</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Three layers">
+  <p class="eyebrow">Why this happens</p>
+  <h2 class="h">A feature needs all three layers</h2>
+  <div class="area top-l">
+    <div class="cols c-46">
+      <div class="layers">
+        <div class="ly"><span class="n">1</span><div><h3>Spec version</h3><p>Old clients negotiate old revisions. Newer features do not exist for them.</p></div></div>
+        <div class="ly"><span class="n">2</span><div><h3>Client SDK</h3><p>Implements the feature, or not.</p></div></div>
+        <div class="ly"><span class="n">3</span><div><h3>Host</h3><p>The SDK has it. The host never wires it to the model.</p></div></div>
+      </div>
+      <div class="stack">
+        <div class="card bar">
+          <p class="k">notifications/tools/list_changed</p>
+          <p>Reaches the client. Whether the host re-lists is up to the host.</p>
+        </div>
+        <div class="card bar">
+          <p class="k">ttlMs: 0 · MCP 2026-07-28</p>
+          <p>"Treat as stale on next use." A SHOULD, a freshness hint, not a polling interval.</p>
+        </div>
+        <div class="card bar-v bar">
+          <p class="k">The model</p>
+          <p>Cannot fix any of this. "Reconnect this MCP server" is not something an LLM can do. The host does it, or it does not.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Spec ceiling, clients floor</li>
+    <li>Do not call 2025 clients noncompliant</li>
+    <li>URL elicitation only on tools/call</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Lessons for tools">
+  <p class="eyebrow">What to do about it</p>
+  <h2 class="h">Build for the weakest client</h2>
+  <div class="area top-l">
+    <div class="cols">
+      <div class="card bar">
+        <p class="k">01 · Treat capabilities as hints</p>
+        <p>A negotiated spec version says what a client may understand, not what its host does with it.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">02 · Stable names where you can</p>
+        <p>If schemas are safe to show before sign-in, list the real tools and return the sign-in link on call. Bifrost's default. TrueFoundry too.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">03 · Push alone does not fix it</p>
+        <p>Sending <span class="mono">list_changed</span> helps Claude Code and OpenCode. Codex and LangChain stayed stale.</p>
+      </div>
+      <div class="card bar-g bar glow">
+        <p class="k">04 · Own the agent loop</p>
+        <p>Discover per caller and per model step, not once at startup. Honor <span class="mono">ttlMs</span>. Ours re-lists inside the same turn.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>The thesis:</strong> connector MCPs want caller-specific schemas. The spec allows it, the gateway has to deliver it, the clients are not ready.</p>
+  <aside class="notes"><ul>
+    <li>Static schema only works for 02</li>
+    <li>Land thesis, then cost</li>
+  </ul></aside>
+</section>

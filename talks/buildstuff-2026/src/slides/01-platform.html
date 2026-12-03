@@ -1,0 +1,166 @@
+<section class="slide content" aria-label="AI platform">
+  <style>
+    [aria-label="AI platform"] > .h { font-size: 72px; max-width: none; white-space: nowrap; }
+    [aria-label="AI platform"] .area { margin-top: 34px; }
+    [aria-label="AI platform"] .plat { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    [aria-label="AI platform"] .plat text { font-family: var(--mono); text-transform: uppercase; }
+    [aria-label="AI platform"] .e { fill: none; stroke: rgba(150,165,210,.42); stroke-width: 1.6; stroke-dasharray: 3 9; }
+    [aria-label="AI platform"] .e.gov { stroke: rgba(155,123,255,.5); }
+    [aria-label="AI platform"] .p { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 22 300; filter: drop-shadow(0 0 7px rgba(67,245,224,.9)); animation: plat-flow 2.4s linear infinite; }
+    [aria-label="AI platform"] .p.back { stroke: var(--green); filter: drop-shadow(0 0 7px rgba(180,255,90,.9)); animation-direction: reverse; }
+    [aria-label="AI platform"] .p.v { stroke: var(--violet); filter: drop-shadow(0 0 7px rgba(155,123,255,.9)); animation-duration: 2.6s; }
+    [aria-label="AI platform"] .p.short { stroke-dasharray: 7 103; animation-name: plat-flow-rel; animation-duration: 2s; }
+    @keyframes plat-flow { from { stroke-dashoffset: 22; } to { stroke-dashoffset: -300; } }
+    @keyframes plat-flow-rel { from { stroke-dashoffset: 7; } to { stroke-dashoffset: -103; } }
+    [aria-label="AI platform"] .n rect { fill: rgba(14,17,34,.88); stroke: var(--line-strong); stroke-width: 1.5; }
+    [aria-label="AI platform"] .n .t { font-size: 27px; font-weight: 600; letter-spacing: .1em; fill: var(--ink); }
+    [aria-label="AI platform"] .n .s { font-size: 22px; letter-spacing: .04em; fill: var(--muted); }
+    [aria-label="AI platform"] .port { fill: var(--ink); }
+    [aria-label="AI platform"] .chip rect { fill: rgba(155,123,255,.1); stroke: rgba(155,123,255,.55); stroke-width: 1.2; }
+    [aria-label="AI platform"] .chip text { font-size: 22px; letter-spacing: .06em; fill: var(--ink-2); text-anchor: middle; }
+    [aria-label="AI platform"] .tag { font-size: 22px; font-weight: 600; letter-spacing: .12em; text-anchor: end; }
+    [aria-label="AI platform"] .core { fill: rgba(10,30,40,.92); stroke: var(--cyan); stroke-width: 2.5; filter: drop-shadow(0 0 22px rgba(67,245,224,.55)); }
+    [aria-label="AI platform"] .halo { fill: rgba(67,245,224,.09); animation: breathe 5s ease-in-out infinite; }
+    [aria-label="AI platform"] .core-t { font-family: var(--display) !important; font-weight: 600; font-size: 54px; letter-spacing: .02em; fill: var(--cyan); text-anchor: middle; }
+    [aria-label="AI platform"] .core-s { font-size: 22px; letter-spacing: .16em; fill: var(--ink-2); text-anchor: middle; }
+    [aria-label="AI platform"] .pf { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 10 8; }
+    [aria-label="AI platform"] .pf-l { font-size: 22px; letter-spacing: .16em; fill: var(--muted); }
+    [aria-label="AI platform"] .gov rect { fill: rgba(155,123,255,.08); stroke: rgba(155,123,255,.6); stroke-width: 1.5; }
+    [aria-label="AI platform"] .gov text { font-size: 25px; letter-spacing: .12em; fill: var(--ink-2); text-anchor: middle; }
+    [aria-label="AI platform"] .gov .gk { fill: var(--violet); font-weight: 600; }
+    [aria-label="AI platform"] .gov .sep { fill: var(--dim); }
+    [aria-label="AI platform"] .mod rect { fill: rgba(155,123,255,.08); stroke: rgba(155,123,255,.6); stroke-width: 1.5; }
+    [aria-label="AI platform"] .mod .t { font-size: 22px; font-weight: 600; letter-spacing: .08em; fill: var(--violet); text-anchor: middle; }
+    [aria-label="AI platform"] .mod .s { font-size: 19px; letter-spacing: .04em; fill: var(--muted); text-anchor: middle; }
+    [aria-label="AI platform"] g.mess.on:has(~ .gw.on) { opacity: 0; }
+    .print [aria-label="AI platform"] g.mess, body.overview [aria-label="AI platform"] g.mess { display: none; }
+  </style>
+  <p class="eyebrow">What</p>
+  <h2 class="h">An AI platform, and the gateway in the middle</h2>
+  <div class="area">
+    <svg class="plat" viewBox="0 0 1680 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g data-step="4">
+      <rect class="pf" x="420" y="128" width="840" height="510" rx="12"/>
+      <text class="pf-l" x="840" y="164" text-anchor="middle">AI PLATFORM</text>
+    </g>
+    <g class="mess" data-step="2">
+      <path class="e" d="M380 62 C 840 62, 840 100, 1300 100"/>
+      <path class="p" style="animation-delay:-0.0s" d="M380 62 C 840 62, 840 100, 1300 100"/>
+      <path class="p back" style="animation-delay:-1.7s" d="M380 62 C 840 62, 840 100, 1300 100"/>
+      <path class="e" d="M380 62 C 840 62, 840 294, 1300 304"/>
+      <path class="p" style="animation-delay:-0.4s" d="M380 62 C 840 62, 840 294, 1300 304"/>
+      <path class="p back" style="animation-delay:-2.1s" d="M380 62 C 840 62, 840 294, 1300 304"/>
+      <path class="e" d="M380 62 C 840 62, 840 454, 1300 490"/>
+      <path class="p" style="animation-delay:-0.7s" d="M380 62 C 840 62, 840 454, 1300 490"/>
+      <path class="p back" style="animation-delay:-2.4s" d="M380 62 C 840 62, 840 454, 1300 490"/>
+      <path class="e" d="M380 194 C 840 194, 840 100, 1300 100"/>
+      <path class="p" style="animation-delay:-1.1s" d="M380 194 C 840 194, 840 100, 1300 100"/>
+      <path class="p back" style="animation-delay:-2.8s" d="M380 194 C 840 194, 840 100, 1300 100"/>
+      <path class="e" d="M380 194 C 840 194, 840 294, 1300 304"/>
+      <path class="p" style="animation-delay:-1.5s" d="M380 194 C 840 194, 840 294, 1300 304"/>
+      <path class="p back" style="animation-delay:-3.2s" d="M380 194 C 840 194, 840 294, 1300 304"/>
+      <path class="e" d="M380 194 C 840 194, 840 454, 1300 490"/>
+      <path class="p" style="animation-delay:-1.9s" d="M380 194 C 840 194, 840 454, 1300 490"/>
+      <path class="p back" style="animation-delay:-0.1s" d="M380 194 C 840 194, 840 454, 1300 490"/>
+      <path class="e" d="M380 326 C 840 326, 840 100, 1300 100"/>
+      <path class="p" style="animation-delay:-2.2s" d="M380 326 C 840 326, 840 100, 1300 100"/>
+      <path class="p back" style="animation-delay:-0.5s" d="M380 326 C 840 326, 840 100, 1300 100"/>
+      <path class="e" d="M380 326 C 840 326, 840 294, 1300 304"/>
+      <path class="p" style="animation-delay:-2.6s" d="M380 326 C 840 326, 840 294, 1300 304"/>
+      <path class="p back" style="animation-delay:-0.9s" d="M380 326 C 840 326, 840 294, 1300 304"/>
+      <path class="e" d="M380 326 C 840 326, 840 454, 1300 490"/>
+      <path class="p" style="animation-delay:-3.0s" d="M380 326 C 840 326, 840 454, 1300 490"/>
+      <path class="p back" style="animation-delay:-1.3s" d="M380 326 C 840 326, 840 454, 1300 490"/>
+      <path class="e" d="M380 458 C 840 458, 840 100, 1300 100"/>
+      <path class="p" style="animation-delay:-3.3s" d="M380 458 C 840 458, 840 100, 1300 100"/>
+      <path class="p back" style="animation-delay:-1.6s" d="M380 458 C 840 458, 840 100, 1300 100"/>
+      <path class="e" d="M380 458 C 840 458, 840 294, 1300 304"/>
+      <path class="p" style="animation-delay:-0.3s" d="M380 458 C 840 458, 840 294, 1300 304"/>
+      <path class="p back" style="animation-delay:-2.0s" d="M380 458 C 840 458, 840 294, 1300 304"/>
+      <path class="e" d="M380 458 C 840 458, 840 454, 1300 490"/>
+      <path class="p" style="animation-delay:-0.7s" d="M380 458 C 840 458, 840 454, 1300 490"/>
+      <path class="p back" style="animation-delay:-2.4s" d="M380 458 C 840 458, 840 454, 1300 490"/>
+    </g>
+    <g class="gw" data-step="3">
+      <path class="e" d="M380 62 C 520 62, 520 255, 660 255"/>
+      <path class="p" style="animation-delay:0.0s" d="M380 62 C 520 62, 520 255, 660 255"/>
+      <path class="p back" style="animation-delay:-1.6s" d="M380 62 C 520 62, 520 255, 660 255"/>
+      <path class="e" d="M380 194 C 520 194, 520 285, 660 285"/>
+      <path class="p" style="animation-delay:-0.8s" d="M380 194 C 520 194, 520 285, 660 285"/>
+      <path class="p back" style="animation-delay:-2.3s" d="M380 194 C 520 194, 520 285, 660 285"/>
+      <path class="e" d="M380 326 C 520 326, 520 315, 660 315"/>
+      <path class="p" style="animation-delay:-1.6s" d="M380 326 C 520 326, 520 315, 660 315"/>
+      <path class="p back" style="animation-delay:-3.0s" d="M380 326 C 520 326, 520 315, 660 315"/>
+      <path class="e" d="M380 458 C 520 458, 520 345, 660 345"/>
+      <path class="p" style="animation-delay:-2.4s" d="M380 458 C 520 458, 520 345, 660 345"/>
+      <path class="p back" style="animation-delay:-3.7s" d="M380 458 C 520 458, 520 345, 660 345"/>
+    </g>
+    <g class="gw" data-step="3">
+      <path class="e" d="M1020 255 C 1160 255, 1160 100, 1300 100"/>
+      <path class="p" style="animation-delay:-0.4s" d="M1020 255 C 1160 255, 1160 100, 1300 100"/>
+      <path class="p back" style="animation-delay:-2.1s" d="M1020 255 C 1160 255, 1160 100, 1300 100"/>
+    </g>
+    <g class="gw" data-step="3">
+      <path class="e" d="M1020 300 C 1160 300, 1160 294, 1300 304"/>
+      <path class="p" style="animation-delay:-1.2s" d="M1020 300 C 1160 300, 1160 294, 1300 304"/>
+      <path class="p back" style="animation-delay:-2.6s" d="M1020 300 C 1160 300, 1160 294, 1300 304"/>
+      <path class="e" d="M1020 345 C 1160 345, 1160 454, 1300 490"/>
+      <path class="p" style="animation-delay:-0.2s" d="M1020 345 C 1160 345, 1160 454, 1300 490"/>
+      <path class="p back" style="animation-delay:-1.7s" d="M1020 345 C 1160 345, 1160 454, 1300 490"/>
+    </g>
+    <g data-step="4">
+      <path class="e gov" d="M680 390 C 680 440, 532 430, 532 480"/>
+      <path class="p v short" pathLength="100" style="animation-delay:-2.1s" d="M680 390 C 680 440, 532 430, 532 480"/>
+      <path class="e gov" d="M738 390 L 738 480"/>
+      <path class="e gov" d="M942 390 L 942 480"/>
+      <path class="e gov" d="M1000 390 C 1000 440, 1148 430, 1148 480"/>
+      <path class="p v short" pathLength="100" d="M738 390 L 738 480"/>
+      <path class="p v short" pathLength="100" style="animation-delay:-0.7s" d="M942 390 L 942 480"/>
+      <path class="p v short" pathLength="100" style="animation-delay:-1.4s" d="M1000 390 C 1000 440, 1148 430, 1148 480"/>
+    </g>
+    <g data-step="1">
+      <g class="n"><rect x="0" y="10" width="380" height="104" rx="6"/><text class="t" x="28" y="56">USERS</text><text class="s" x="28" y="92">PEOPLE, SIGNED IN</text><circle class="port" cx="380" cy="62" r="6"/></g>
+      <g class="n"><rect x="0" y="142" width="380" height="104" rx="6"/><text class="t" x="28" y="188">AI CLIENTS</text><text class="s" x="28" y="224">CLAUDE · CHATGPT</text><circle class="port" cx="380" cy="194" r="6"/></g>
+      <g class="n"><rect x="0" y="274" width="380" height="104" rx="6"/><text class="t" x="28" y="320">CODING AGENTS</text><text class="s" x="28" y="356">CLAUDE CODE · CODEX</text><circle class="port" cx="380" cy="326" r="6"/></g>
+      <g class="n"><rect x="0" y="406" width="380" height="104" rx="6"/><text class="t" x="28" y="452">APPLICATIONS</text><text class="s" x="28" y="488">AGENTS</text><circle class="port" cx="380" cy="458" r="6"/></g>
+    </g>
+    <g class="gw" data-step="3">
+      <rect class="halo" x="630" y="180" width="420" height="240" rx="26"/>
+      <rect class="core" x="660" y="210" width="360" height="180" rx="14"/>
+      <text class="core-t" x="840" y="306">AI GATEWAY</text>
+      <text class="core-s" x="840" y="350">LLM · MCP · A2A</text>
+    </g>
+    <g>
+      <g class="n"><rect x="1300" y="10" width="380" height="180" rx="6"/><text class="t" x="1328" y="56">LLM PROVIDERS</text><text class="tag" x="1656" y="56" fill="#9b7bff">LLM</text>
+        <g class="chip"><rect x="1324" y="80" width="158" height="44" rx="4"/><text x="1403" y="110">OPENAI</text></g>
+        <g class="chip"><rect x="1498" y="80" width="158" height="44" rx="4"/><text x="1577" y="110">ANTHROPIC</text></g>
+        <g class="chip"><rect x="1324" y="134" width="158" height="44" rx="4"/><text x="1403" y="164">GOOGLE</text></g>
+        <g class="chip"><rect x="1498" y="134" width="158" height="44" rx="4"/><text x="1577" y="164">BEDROCK</text></g>
+        <circle class="port" cx="1300" cy="100" r="6"/></g>
+    </g>
+    <g>
+      <g class="n"><rect x="1300" y="214" width="380" height="180" rx="6"/><text class="t" x="1328" y="260">TOOLS &amp; DATA</text><text class="tag" x="1656" y="260" fill="#b4ff5a">MCP</text>
+        <g class="chip"><rect x="1324" y="284" width="158" height="44" rx="4"/><text x="1403" y="314">JIRA</text></g>
+        <g class="chip"><rect x="1498" y="284" width="158" height="44" rx="4"/><text x="1577" y="314">SALESFORCE</text></g>
+        <g class="chip"><rect x="1324" y="338" width="158" height="44" rx="4"/><text x="1403" y="368">GRAFANA</text></g>
+        <g class="chip"><rect x="1498" y="338" width="158" height="44" rx="4"/><text x="1577" y="368">GITHUB</text></g>
+        <circle class="port" cx="1300" cy="304" r="6"/></g>
+      <g class="n"><rect x="1300" y="420" width="380" height="140" rx="6"/><text class="t" x="1328" y="466">OTHER AGENTS</text><text class="tag" x="1656" y="466" fill="#43f5e0">A2A</text><text class="s" x="1328" y="504">INTERNAL TEAMS</text><text class="s" x="1328" y="538">PARTNERS · VENDORS</text><circle class="port" cx="1300" cy="490" r="6"/></g>
+    </g>
+    <g data-step="4">
+      <g class="mod"><rect x="436" y="480" width="192" height="130" rx="6"/><text class="t" x="532" y="526">SANDBOXES</text><text class="s" x="532" y="560">A REAL</text><text class="s" x="532" y="588">COMPUTER</text></g>
+      <g class="mod"><rect x="642" y="480" width="192" height="130" rx="6"/><text class="t" x="738" y="526">POLICIES</text><text class="s" x="738" y="560">GUARDRAILS</text><text class="s" x="738" y="588">ALLOW-LISTS</text></g>
+      <g class="mod"><rect x="846" y="480" width="192" height="130" rx="6"/><text class="t" x="942" y="526">GOVERNANCE</text><text class="s" x="942" y="560">AUDIT LOG</text><text class="s" x="942" y="588">TRANSCRIPTS</text></g>
+      <g class="mod"><rect x="1052" y="480" width="192" height="130" rx="6"/><text class="t" x="1148" y="526">COST</text><text class="s" x="1148" y="560">BUDGETS</text><text class="s" x="1148" y="588">REPORTING</text></g>
+    </g>
+    </svg>
+  </div>
+  <aside class="notes"><ul>
+    <li>Right side: what agents reach</li>
+    <li>Providers, MCP tools, A2A agents</li>
+    <li>Click: who calls: people, clients, agents, apps</li>
+    <li>Click: no gateway: n×m, every key everywhere</li>
+    <li>Click: gateway: one entry, keys server-side, one identity</li>
+    <li>Click: platform: sandboxes; policy, governance, cost on gateway traffic</li>
+  </ul></aside>
+</section>
