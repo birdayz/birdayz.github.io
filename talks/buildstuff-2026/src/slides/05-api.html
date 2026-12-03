@@ -228,9 +228,13 @@
   <div class="area top-l">
     <div class="cols c3">
       <div class="card bar-b bar" data-step="1">
-        <p class="k">In the body</p>
+        <p class="k">HTTP Body</p>
         <pre class="code" style="font-size:21px">{"model": "<span class="b">anthropic/</span>claude-…"}</pre>
-        <p style="margin-top:20px">Popular early on: just change the model string. But the proxy parses every body, and a routing decision lives inside a provider-specific structure.</p>
+        <ul class="list xs" style="margin-top:20px">
+          <li>Popular early on. Prefix the model</li>
+          <li>Extract from HTTP Body</li>
+          <li>Generic routing decision depends on provider-specific code. Works, but not pretty.</li>
+        </ul>
       </div>
       <div class="card bar" data-step="2">
         <p class="k">In a header</p>
