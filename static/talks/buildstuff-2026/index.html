@@ -1321,14 +1321,60 @@ body.blacked #black { display: block; }
 
 <section class="slide content" aria-label="Wire APIs">
   <p class="eyebrow">Wire APIs</p>
-  <h2 class="h">Every wire API, every variation</h2>
+  <h2 class="h">What the gateway does with every request</h2>
+  <div class="area top-l">
+    <div class="cols c3">
+      <div class="card bar" data-step="1">
+        <p class="k">Usage</p>
+        <pre class="code" style="font-size:21px">"<span class="p">cache_read_input_tokens</span>": 1200</pre>
+        <ul class="list xs" style="margin-top:20px">
+          <li>In, cached, output, thinking tokens</li>
+          <li>Every wire API names them differently</li>
+          <li>Cached part of input? OpenAI yes, Anthropic no</li>
+          <li>Streams: OpenAI opt-in, Anthropic split over two events</li>
+        </ul>
+      </div>
+      <div class="card bar" data-step="2">
+        <p class="k">Errors</p>
+        <pre class="code" style="font-size:21px">{"type": "<span class="p">error</span>", "error": {…}}</pre>
+        <ul class="list xs" style="margin-top:20px">
+          <li>Always in the wire protocol's error format</li>
+          <li>Even for your own errors</li>
+        </ul>
+      </div>
+      <div class="card bar" data-step="3">
+        <p class="k">Streaming</p>
+        <pre class="code" style="font-size:21px">data: <span class="p">[DONE]</span></pre>
+        <ul class="list xs" style="margin-top:20px">
+          <li>SSE, in different flavors</li>
+          <li>OpenAI: <span class="mono">data:</span> lines, <span class="mono">[DONE]</span></li>
+          <li>Anthropic: named events</li>
+          <li>Gemini: JSON array, unless <span class="mono">alt=sse</span></li>
+          <li>Bedrock: binary event-stream frames</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Passthrough still needs every protocol</li>
+    <li>Usage: billing, budgets, rate limits</li>
+    <li>OpenAI: stream_options.include_usage</li>
+    <li>Anthropic: message_start in, message_delta out</li>
+    <li>Errors: next slide</li>
+    <li>Stream: final usage at the end</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Error handling">
+  <p class="eyebrow">Wire APIs</p>
+  <h2 class="h">Error handling</h2>
   <div class="area top-l">
     <div class="cols c-55">
       <ul class="list tight">
-        <li><strong>Read:</strong> model, usage, finish reason. Extract what you need.</li>
-        <li><strong>Change a little:</strong> only where you must.</li>
-        <li><strong>Errors:</strong> in the exact shape of the upstream. A guardrail block must look like the provider's own error, or the SDK chokes.</li>
-        <li><strong>Streams:</strong> SSE events, a chunked JSON array, binary event-stream frames. Final usage sits at the end.</li>
+        <li data-step="1"><strong>Your own errors too:</strong> bad key, unknown provider, budget exceeded, guardrail block.</li>
+        <li data-step="2"><strong>Wrong shape:</strong> the client cannot tell what went wrong.</li>
+        <li data-step="3"><strong>Status code matters:</strong> SDKs retry 429 and 5xx on their own.</li>
+        <li data-step="4"><strong>Mid-stream:</strong> the 200 is already sent. The error is an event in that protocol.</li>
       </ul>
       <pre class="code" style="font-size:23px"><span class="c">// a guardrail block, Anthropic Messages</span>
 {"type": "error",
@@ -1343,10 +1389,13 @@ body.blacked #black { display: block; }
 <span class="c">// simplified</span></pre>
     </div>
   </div>
-  <p class="foot-note"><strong>Look like the upstream.</strong> Do not impose your own rules. Compatibility is the product.</p>
+  <p class="foot-note" data-step="4"><strong>The client only speaks its wire protocol.</strong> Even when the gateway is the one saying no.</p>
   <aside class="notes"><ul>
-    <li>Passthrough still needs every protocol</li>
-    <li>Usage: OpenAI opt-in, Anthropic split, Gemini JSON array</li>
+    <li>Gateway errors are errors in the wire format</li>
+    <li>Same block, two shapes</li>
+    <li>Wrong shape: client cannot read type or message</li>
+    <li>429 from a budget: SDK retries it</li>
+    <li>Anthropic stream: event: error</li>
   </ul></aside>
 </section>
 
