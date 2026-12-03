@@ -1526,9 +1526,13 @@ body.blacked #black { display: block; }
       <text class="gt" x="1050" y="102" text-anchor="middle">model id · auth · path</text>
       <path class="ln" d="M1220 95 L 1318 95" marker-end="url(#tr-arr)"/>
       <rect class="nd" x="1320" y="63" width="320" height="64" rx="6"/>
-      <text class="nt" x="1344" y="105">Messages</text><text class="who" x="1616" y="102" text-anchor="end">Bedrock</text>
+      <text class="nt" x="1344" y="105">Messages</text><text class="who" x="1616" y="102" text-anchor="end">Anthropic</text>
       <g data-step="1">
-      <text class="k v" x="0" y="250">Different wire API</text>
+      <rect x="1320" y="63" width="320" height="64" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
+      <text class="gt" x="1480" y="170" text-anchor="middle" style="fill:var(--bad)">✕ 529 overloaded</text>
+      </g>
+      <g data-step="2">
+      <text class="k v" x="0" y="250">Fallback · other wire API</text>
       <text class="t" x="0" y="306">Translate via IR</text>
       <text class="s" x="0" y="350">Lossy.</text>
       <text class="s dim" x="0" y="414">Thinking traces are not</text>
@@ -1546,12 +1550,12 @@ body.blacked #black { display: block; }
       <path class="stub" d="M1220 410 C 1280 410, 1260 418, 1320 418"/>
       <path class="stub" d="M1220 410 C 1280 410, 1260 480, 1320 480"/>
       <path class="stub" d="M1220 410 C 1280 410, 1260 542, 1320 542"/>
-      <rect class="nd on" x="480" y="270" width="300" height="48" rx="6"/>
-      <text class="ct on" x="500" y="303">Chat Completions</text>
+      <rect class="nd" x="480" y="270" width="300" height="48" rx="6"/>
+      <text class="ct" x="500" y="303">Chat Completions</text>
       <rect class="nd" x="480" y="332" width="300" height="48" rx="6"/>
       <text class="ct" x="500" y="365">Responses</text>
-      <rect class="nd" x="480" y="394" width="300" height="48" rx="6"/>
-      <text class="ct" x="500" y="427">Messages</text>
+      <rect class="nd on" x="480" y="394" width="300" height="48" rx="6"/>
+      <text class="ct on" x="500" y="427">Messages</text>
       <rect class="nd" x="480" y="456" width="300" height="48" rx="6"/>
       <text class="ct" x="500" y="489">Converse</text>
       <rect class="nd" x="480" y="518" width="300" height="48" rx="6"/>
@@ -1560,27 +1564,28 @@ body.blacked #black { display: block; }
       <text class="ct" x="1340" y="303">Chat Completions</text>
       <rect class="nd" x="1320" y="332" width="320" height="48" rx="6"/>
       <text class="ct" x="1340" y="365">Responses</text>
-      <rect class="nd on" x="1320" y="394" width="320" height="48" rx="6"/>
-      <text class="ct on" x="1340" y="427">Messages</text>
-      <rect class="nd" x="1320" y="456" width="320" height="48" rx="6"/>
-      <text class="ct" x="1340" y="489">Converse</text>
+      <rect class="nd" x="1320" y="394" width="320" height="48" rx="6"/>
+      <text class="ct" x="1340" y="427">Messages</text>
+      <rect class="nd on" x="1320" y="456" width="320" height="48" rx="6"/>
+      <text class="ct on" x="1340" y="489">Converse</text><text class="who" x="1616" y="487" text-anchor="end">Bedrock</text>
       <rect class="nd" x="1320" y="518" width="320" height="48" rx="6"/>
       <text class="ct" x="1340" y="551">generateContent</text>
-      <path class="ln" d="M780 294 C 840 294, 820 410, 880 410"/>
-      <path class="ln" d="M1220 410 C 1280 410, 1260 418, 1318 418" marker-end="url(#tr-arr)"/>
+      <path class="ln" d="M780 418 C 840 418, 820 410, 880 410"/>
+      <path class="ln" d="M1220 410 C 1280 410, 1260 480, 1318 480" marker-end="url(#tr-arr)"/>
       <rect class="ir" x="880" y="290" width="340" height="240" rx="10"/>
       <text class="irt" x="1050" y="410" text-anchor="middle">IR</text>
       <text class="irs" x="1050" y="460" text-anchor="middle">one codec per wire API</text>
       </g>
     </svg>
   </div>
-  <p class="foot-note" data-step="2"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
+  <p class="foot-note" data-step="3"><strong>Fallback rides on this.</strong> Same model, next host, until the first token.</p>
   <aside class="notes"><ul>
-    <li>Same wire API: pass through</li>
+    <li>Client speaks Messages, Anthropic speaks Messages: pass through</li>
     <li>Swap model id, auth, path</li>
-    <li>Click: different, translate via IR</li>
+    <li>Click: Anthropic fails</li>
+    <li>Click: fallback to the same model on Bedrock Converse, translate via IR</li>
     <li>Lossy: thinking traces do not transfer</li>
-    <li>Click: fallback reuses it</li>
+    <li>Click: fallback rides on this</li>
     <li>Group: same model, several hosts</li>
     <li>429, 5xx, timeout. 400 goes back</li>
   </ul></aside>
