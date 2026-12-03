@@ -4,7 +4,7 @@
 <section class="slide divider" data-sec="01 LLM APIs" data-depth="1" data-at="7" aria-label="Section 1">
   <p class="idx">Deep dive · 01 / 04</p>
   <h2 class="h">LLM provider API<br><span class="outline">deep dive</span></h2>
-  <p class="q">Providers, wire APIs, and the conventions around them.</p>
+  <p class="q">Providers, wire protocols, and the conventions around them.</p>
 </section>
 
 <section class="slide content" aria-label="API landscape">
@@ -48,9 +48,9 @@
 </section>
 
 
-<section class="slide content" aria-label="Provider vs wire API">
+<section class="slide content" aria-label="Provider vs wire protocol">
   <p class="eyebrow">Core abstractions</p>
-  <h2 class="h">Provider vs. wire API</h2>
+  <h2 class="h">Provider vs. wire protocol</h2>
   <div class="area top-l">
     <svg class="nm" viewBox="0 0 1680 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <text class="hk" x="60" y="40">PROVIDER</text>
@@ -209,7 +209,7 @@
 
 <section class="slide content" aria-label="Same request">
   <p class="eyebrow">Core abstractions</p>
-  <h2 class="h">Same request, four wire APIs</h2>
+  <h2 class="h">Wire protocols</h2>
   <div class="area top-l">
     <div class="cols c4 wire" style="gap:20px; align-items:stretch">
       <div style="display:flex; flex-direction:column">
@@ -453,8 +453,8 @@
 
 
 
-<section class="slide content" aria-label="Wire APIs">
-  <p class="eyebrow">Wire APIs</p>
+<section class="slide content" aria-label="Wire protocols">
+  <p class="eyebrow">Wire protocols</p>
   <h2 class="h">What the gateway does with every request</h2>
   <div class="area top-l">
     <div class="cols c3">
@@ -463,7 +463,7 @@
         <pre class="code" style="font-size:21px">"<span class="p">cache_read_input_tokens</span>": 1200</pre>
         <ul class="list xs" style="margin-top:20px">
           <li>In, cached, output, thinking tokens</li>
-          <li>Every wire API names them differently</li>
+          <li>Every wire protocol names them differently</li>
           <li>Cached part of input? OpenAI yes, Anthropic no</li>
           <li>Streams: OpenAI opt-in, Anthropic split over two events</li>
         </ul>
@@ -503,7 +503,7 @@
 </section>
 
 <section class="slide content" aria-label="Error handling">
-  <p class="eyebrow">Wire APIs</p>
+  <p class="eyebrow">Wire protocols</p>
   <h2 class="h">Error handling</h2>
   <div class="area top-l">
     <div class="cols c-55">
@@ -546,12 +546,12 @@
 </section>
 
 <section class="slide content" aria-label="Translation and fallback">
-  <p class="eyebrow">Built on wire APIs</p>
+  <p class="eyebrow">Built on wire protocols</p>
   <h2 class="h">Protocol translation</h2>
   <div class="area top-l">
     <svg class="tr" viewBox="0 0 1640 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs><marker id="tr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#43f5e0"/></marker><marker id="tr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff5c7a"/></marker></defs>
-      <text class="k" x="0" y="40">Same wire API</text>
+      <text class="k" x="0" y="40">Same wire protocol</text>
       <text class="t" x="0" y="96">Pass through</text>
       <text class="s" x="0" y="140">No translation</text>
       <rect class="nd" x="480" y="63" width="300" height="64" rx="6"/>
@@ -573,7 +573,7 @@
       <text class="nt" x="1344" y="192">Messages</text><text class="who" x="1616" y="189" text-anchor="end">Bedrock</text>
       </g>
       <g data-step="3">
-      <text class="k v" x="0" y="250">Different wire API</text>
+      <text class="k v" x="0" y="250">Different wire protocol</text>
       <text class="t" x="0" y="306">Translate via IR</text>
       <text class="s" x="0" y="350">Lossy.</text>
       <text class="s dim" x="0" y="414">Thinking traces are not</text>
@@ -615,7 +615,7 @@
       <path class="ln" d="M1220 410 C 1280 410, 1260 480, 1318 480" marker-end="url(#tr-arr)"/>
       <rect class="ir" x="880" y="290" width="340" height="240" rx="10"/>
       <text class="irt" x="1050" y="410" text-anchor="middle">IR</text>
-      <text class="irs" x="1050" y="460" text-anchor="middle">one codec per wire API</text>
+      <text class="irs" x="1050" y="460" text-anchor="middle">one codec per protocol</text>
       </g>
     </svg>
   </div>
@@ -626,7 +626,7 @@
     <li>Pass through often keeps the reasoning traces, even the encrypted ones</li>
     <li>Click: Anthropic says 429</li>
     <li>Click: fallback, same model on Bedrock Messages, still pass through</li>
-    <li>Click: other wire API, e.g. Converse: translate via IR</li>
+    <li>Click: other wire protocol, e.g. Converse: translate via IR</li>
     <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback rides on this</li>
     <li>Group: same model, several hosts</li>
