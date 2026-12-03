@@ -237,9 +237,12 @@
         </ul>
       </div>
       <div class="card bar" data-step="2">
-        <p class="k">In a header</p>
+        <p class="k">HTTP Header</p>
         <pre class="code" style="font-size:21px"><span class="p">X-Provider</span>: my-anthropic</pre>
-        <p style="margin-top:20px">Out of band, clean for the proxy. But not every client lets you set custom headers.</p>
+        <ul class="list xs" style="margin-top:20px">
+          <li>Not Provider specific, good for AI Gateway</li>
+          <li>Hard to use in AI SDKs</li>
+        </ul>
       </div>
       <div class="card bar-g bar glow" data-step="3">
         <p class="k">In the path · what we do</p>
