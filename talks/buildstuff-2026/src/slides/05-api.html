@@ -357,38 +357,6 @@
 
 
 
-<section class="slide content" aria-label="Bedrock">
-  <p class="eyebrow">Cloud providers</p>
-  <h2 class="h">Bedrock: any model, model-specific everything</h2>
-  <div class="area top-l">
-    <div class="cols c-55">
-      <ul class="list tight">
-        <li>Models from many vendors: Anthropic, Meta, Mistral, Amazon, OpenAI.</li>
-        <li>Per model: which path, which wire API, which features. Routing is per model.</li>
-        <li>Two services on two hosts, with different SigV4 signing names. Sign for the wrong one and you get a signature mismatch.</li>
-        <li>Auth: SigV4 with IAM credentials, workload identity, or Bedrock API keys.</li>
-        <li>So for Bedrock, the gateway does read the model from the body, to pick the host and the signing name.</li>
-      </ul>
-      <div class="stack">
-        <div class="card bar">
-          <p class="k">bedrock-runtime</p>
-          <p class="mono" style="font-size:23px">/model/{id}/invoke<br>/model/{id}/converse<br>/openai/v1/chat/completions</p>
-          <p class="small dim" style="margin-top:10px">signs as <span class="mono hl">bedrock</span></p>
-        </div>
-        <div class="card bar-v bar">
-          <p class="k">bedrock-mantle</p>
-          <p class="mono" style="font-size:23px">/openai/v1/chat/completions<br>/openai/v1/responses</p>
-          <p class="small dim" style="margin-top:10px">signs as <span class="mono hl-v">bedrock-mantle</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Bedrock: marketplace, per-model rules</li>
-    <li>No rule, only exceptions</li>
-  </ul></aside>
-</section>
-
 <section class="slide content" aria-label="Wire APIs">
   <p class="eyebrow">Wire APIs</p>
   <h2 class="h">Every wire API, every variation</h2>
