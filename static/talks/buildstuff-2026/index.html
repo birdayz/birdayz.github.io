@@ -1396,22 +1396,24 @@ body.blacked #black { display: block; }
     <div class="cols">
       <div class="card bar">
         <p class="k">Translation</p>
-        <h3>One wire API in, another out</h3>
-        <p>A Chat Completions client on a model that only speaks Messages.</p>
-        <p class="dim">Lossy by nature: prompt caching, thinking blocks and encrypted reasoning have no clean equivalent.</p>
+        <h3>Same wire API: pass through</h3>
+        <p>Different: decode to our own format, encode for the target. Not OpenAI as the hub.</p>
+        <p class="dim">Lossy. Drops get reported. A target that would lose tools or thinking is skipped.</p>
       </div>
       <div class="card bar-v bar">
         <p class="k">Fallback</p>
-        <h3>Another provider when one fails</h3>
-        <p>Retry or fail over across providers and models in a group. Safe only before the first byte reached the client.</p>
-        <p class="dim">State does not always carry: we probe per host pair whether host B accepts host A's encrypted reasoning.</p>
+        <h3>Same model, another host</h3>
+        <p>Claude on Anthropic, Bedrock, Vertex. Fail over on 429, 5xx, timeouts.</p>
+        <p class="dim">Stream held until the first token. Encrypted reasoning stripped across hosts.</p>
       </div>
     </div>
   </div>
   <p class="foot-note"><strong>Both need the wire API model.</strong> That is why the abstraction exists.</p>
   <aside class="notes"><ul>
+    <li>Provider group: one name, same model, several hosts</li>
     <li>Fallback needs translation</li>
-    <li>Reasoning probe: A then B, compare tokens</li>
+    <li>400 goes back, no failover</li>
+    <li>Max 4 attempts, sticky per conversation</li>
   </ul></aside>
 </section>
 
