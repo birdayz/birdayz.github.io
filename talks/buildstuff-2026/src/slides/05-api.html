@@ -530,9 +530,14 @@
   <div class="area top-l">
     <div class="cols c3">
       <div class="card bar-g bar">
-        <p class="k">Primary · every PR</p>
+        <p class="k">Most tests · every PR</p>
         <h3>Contract tests</h3>
-        <p>Replay recorded provider exchanges. Every wire format × every host, unary and streamed: <strong>90 cells</strong>. Fast and offline.</p>
+        <ul class="list xs" style="margin-top:12px">
+          <li>Highly realistic fakes that store the contract between your code and the provider</li>
+          <li>Record every behavior you program against</li>
+          <li>Every wire format × every host, unary and streamed: <strong>90 cells</strong></li>
+          <li>Fast, offline. Cheap because they are fake :)</li>
+        </ul>
       </div>
       <div class="card bar">
         <p class="k">Confirmation · every night</p>
@@ -549,6 +554,8 @@
   </div>
   <aside class="notes"><ul>
     <li>Providers change without notice</li>
+    <li>Fakes prove code matches assumptions</li>
+    <li>Live tests prove the assumptions</li>
     <li>Live tests 03:00 UTC</li>
   </ul></aside>
 </section>
