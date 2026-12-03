@@ -593,6 +593,9 @@ body.blacked #black { display: block; }
 .card.brand::before { background: var(--c); box-shadow: 0 0 24px var(--c); }
 .card .k.ph { display: flex; align-items: center; gap: 16px; }
 .card .ph .pi { width: 44px; height: 44px; flex: none; color: var(--c); }
+.list .list.subl { margin-top: 10px; gap: 6px; color: var(--muted); }
+.list .list.subl > li { padding-left: 28px; }
+.list .list.subl > li::before { width: 8px; height: 8px; background: var(--muted); box-shadow: none; }
 
 </style>
 </head>
@@ -1350,7 +1353,7 @@ body.blacked #black { display: block; }
           <li>OpenAI: <span class="mono">data:</span> lines, <span class="mono">[DONE]</span></li>
           <li>Anthropic: named events</li>
           <li>Gemini: JSON array, unless <span class="mono">alt=sse</span></li>
-          <li>Bedrock: binary event-stream frames</li>
+          <li>Bedrock: binary frames</li>
         </ul>
       </div>
     </div>
@@ -1376,7 +1379,13 @@ body.blacked #black { display: block; }
         <li data-step="1"><strong>Your own errors too:</strong> bad key, unknown provider, budget exceeded, guardrail block.</li>
         <li data-step="2"><strong>Wrong shape:</strong> the client cannot tell what went wrong.</li>
         <li data-step="3"><strong>Status code matters:</strong> SDKs retry 429 and 5xx on their own.</li>
-        <li data-step="4"><strong>Mid-stream:</strong> the 200 is already sent. The error is an event in that protocol.</li>
+        <li data-step="4"><strong>Streaming semantics apply</strong>
+          <ul class="list xs subl">
+            <li>The 200 is already sent. The error has to be a stream event.</li>
+            <li>Just closing the connection looks like a short answer.</li>
+            <li>Retry only before the first token.</li>
+          </ul>
+        </li>
       </ul>
       <pre class="code" style="font-size:23px"><span class="c">// a guardrail block, Anthropic Messages</span>
 {"type": "error",
@@ -1398,6 +1407,9 @@ body.blacked #black { display: block; }
     <li>Wrong shape: client cannot read type or message</li>
     <li>429 from a budget: SDK retries it</li>
     <li>Anthropic stream: event: error</li>
+    <li>OpenAI CC: data: {"error": …} chunk</li>
+    <li>Bedrock: exception frame</li>
+    <li>Failover only before first content delta</li>
   </ul></aside>
 </section>
 
