@@ -468,11 +468,10 @@
       <g data-step="1">
       <text class="k v" x="0" y="250">Different wire API</text>
       <text class="t" x="0" y="306">Translate via IR</text>
-      <text class="s" x="0" y="350">Our own format,</text>
-      <text class="s" x="0" y="386">not OpenAI as the hub</text>
-      <text class="s dim" x="0" y="450">Lossy. Drops get reported.</text>
-      <text class="s dim" x="0" y="486">Loses tools or thinking:</text>
-      <text class="s dim" x="0" y="522">skip that target</text>
+      <text class="s" x="0" y="350">Lossy.</text>
+      <text class="s dim" x="0" y="414">Thinking traces are not</text>
+      <text class="s dim" x="0" y="450">transferable across</text>
+      <text class="s dim" x="0" y="486">most providers</text>
       <text class="cap" x="480" y="256">decode</text>
       <text class="cap" x="1320" y="256">encode</text>
       <path class="stub" d="M780 294 C 840 294, 820 410, 880 410"/>
@@ -518,8 +517,7 @@
     <li>Same wire API: pass through</li>
     <li>Swap model id, auth, path</li>
     <li>Click: different, translate via IR</li>
-    <li>Own IR, not OpenAI as hub</li>
-    <li>Drops reported; lossy target skipped</li>
+    <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback reuses it</li>
     <li>Group: same model, several hosts</li>
     <li>429, 5xx, timeout. 400 goes back</li>
