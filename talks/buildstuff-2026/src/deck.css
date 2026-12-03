@@ -461,3 +461,25 @@ body.blacked #black { display: block; }
   [data-step] { opacity: 1 !important; transform: none !important; }
   #progress { display: none; }
 }
+
+/* pass through or translate */
+.tr { width: 100%; height: 610px; display: block; }
+.tr .k { font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; fill: var(--cyan); }
+.tr .k.v { fill: var(--violet); }
+.tr .t { font-family: var(--display); font-weight: 600; font-size: 50px; text-transform: uppercase; fill: var(--ink); }
+.tr .s { font-family: var(--body); font-size: 27px; fill: var(--ink-2); }
+.tr .s.dim { fill: var(--muted); }
+.tr .nd { fill: var(--bg-3); stroke: var(--line-strong); stroke-width: 1.5; }
+.tr .nd.on { stroke: var(--cyan); stroke-width: 2.5; }
+.tr .nt { font-family: var(--body); font-size: 28px; font-weight: 600; fill: var(--ink); }
+.tr .who { font-family: var(--mono); font-size: 18px; letter-spacing: .08em; fill: var(--muted); }
+.tr .ct { font-family: var(--body); font-size: 23px; font-weight: 500; fill: var(--dim); }
+.tr .ct.on { fill: var(--ink); font-weight: 600; }
+.tr .cap { font-family: var(--mono); font-size: 18px; letter-spacing: .16em; text-transform: uppercase; fill: var(--muted); }
+.tr .gw { fill: rgba(67,245,224,.06); stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.tr .gt { font-family: var(--mono); font-size: 22px; fill: var(--cyan); }
+.tr .ln { fill: none; stroke: var(--cyan); stroke-width: 3.5; filter: drop-shadow(0 0 7px var(--cyan)); }
+.tr .stub { fill: none; stroke: rgba(155,123,255,.28); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.tr .ir { fill: rgba(155,123,255,.10); stroke: var(--violet); stroke-width: 2.5; filter: drop-shadow(0 0 22px rgba(155,123,255,.45)); }
+.tr .irt { font-family: var(--display); font-weight: 600; font-size: 96px; fill: var(--ink); }
+.tr .irs { font-family: var(--mono); font-size: 19px; letter-spacing: .04em; fill: var(--violet); }
