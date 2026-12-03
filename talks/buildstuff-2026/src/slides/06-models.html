@@ -6,26 +6,26 @@
   <h2 class="h">You need a model catalog</h2>
   <div class="area top-l">
     <div class="cols c-55">
-      <pre class="code" style="font-size:18px">id: <span class="p">eu.</span>anthropic.claude-haiku-4-5-20251001-v1:0
-model: anthropic/claude-haiku-4-5
-wire_apis: [anthropic_messages, bedrock_converse]
-capabilities:
-  tools: true
-  tool_search: <span class="b">false</span>
-reasoning:
-  budget: true
-modalities:
-  input: [text, image, document]
-constraints:
-  max_input_tokens: 200000
-  max_output_tokens: 64000
-  supported_params: [temperature, top_p, max_tokens, stop]
-pricing:
-  input_usd_per_m: <span class="b">1.10</span>
-  output_usd_per_m: 5.50
-  cached_input_usd_per_m: 0.11
-attributes:
-  inference_geo: eu
+      <pre class="code" style="font-size:18px"><span class="k">id</span>: <span class="s">eu.anthropic.claude-haiku-4-5-20251001-v1:0</span>
+<span class="k">model</span>: <span class="s">anthropic/claude-haiku-4-5</span>
+<span class="k">wire_apis</span>: [<span class="s">anthropic_messages</span>, <span class="s">bedrock_converse</span>]
+<span class="k">capabilities</span>:
+  <span class="k">tools</span>: <span class="n">true</span>
+  <span class="k">tool_search</span>: <span class="n">false</span>
+<span class="k">reasoning</span>:
+  <span class="k">budget</span>: <span class="n">true</span>
+<span class="k">modalities</span>:
+  <span class="k">input</span>: [<span class="s">text</span>, <span class="s">image</span>, <span class="s">document</span>]
+<span class="k">constraints</span>:
+  <span class="k">max_input_tokens</span>: <span class="n">200000</span>
+  <span class="k">max_output_tokens</span>: <span class="n">64000</span>
+  <span class="k">supported_params</span>: [<span class="s">temperature</span>, <span class="s">top_p</span>, <span class="s">max_tokens</span>, <span class="s">stop</span>]
+<span class="k">pricing</span>:
+  <span class="k">input_usd_per_m</span>: <span class="n">1.10</span>
+  <span class="k">output_usd_per_m</span>: <span class="n">5.50</span>
+  <span class="k">cached_input_usd_per_m</span>: <span class="n">0.11</span>
+<span class="k">attributes</span>:
+  <span class="k">inference_geo</span>: <span class="s">eu</span>
 <span class="c"># trimmed, simplified</span></pre>
       <ul class="list tight">
         <li><strong>Wire protocol:</strong> per provider, per model. On Bedrock and Vertex, it's per model.</li>
