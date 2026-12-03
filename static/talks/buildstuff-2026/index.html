@@ -537,6 +537,8 @@ body.overview .dive .dive-line, .print .dive .dive-line { height: 1080px; }
 
 [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .35s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1); }
 [data-step].on { opacity: 1; transform: none; }
+[data-until] { transition: opacity .35s; }
+[data-until].gone { opacity: 0; }
 [data-step].strike { opacity: 1; transform: none; }
 [data-step].strike::after { transform: rotate(-2deg) scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 [data-step].strike.on::after { transform: rotate(-2deg) scaleX(1); }
@@ -1561,13 +1563,15 @@ body.blacked #black { display: block; }
       <text class="ct" x="1340" y="489">Converse</text>
       <rect class="nd" x="1320" y="518" width="320" height="48" rx="6"/>
       <text class="ct" x="1340" y="551">generateContent</text>
-      <path class="ln" d="M780 418 C 830 418, 830 560, 900 560 L 1200 560 C 1270 560, 1270 418, 1318 418" marker-end="url(#tr-arr)"/>
-      <text class="cap" x="1050" y="590" text-anchor="middle">direct</text>
+      <g data-until="5">
+      <path class="ln" d="M780 418 L 1318 418" marker-end="url(#tr-arr)"/>
+      <text class="cap" x="1050" y="400" text-anchor="middle">direct</text>
+      </g>
       </g>
       <g data-step="4">
       <rect x="1320" y="394" width="320" height="48" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
       <text class="gt" x="1480" y="608" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
-      <path d="M1318 432 C 1290 432, 1290 576, 1250 576 L 1200 576" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
+      <path data-until="5" d="M1318 436 L 784 436" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
       </g>
       <g data-step="5">
       <text class="k v" x="0" y="250">Different wire protocol</text>
@@ -2592,6 +2596,10 @@ instructions: Refresh the tool catalog
     slides.forEach((s, n) => s.classList.toggle('active', n === i));
     const g = groups(slides[i]);
     g.forEach((els, n) => els.forEach((el) => el.classList.toggle('on', n < k)));
+    slides[i].querySelectorAll('[data-until]').forEach((el) => {
+      const n = g.findIndex((els) => els[0].dataset.step === el.dataset.until);
+      el.classList.toggle('gone', n >= 0 && n < k);
+    });
     const want = '#' + (i + 1) + (k ? '.' + k : '');
     if (location.hash !== want) history.replaceState(null, '', want);
     progress();

@@ -430,6 +430,8 @@ body.overview .dive .dive-line, .print .dive .dive-line { height: 1080px; }
 
 [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .35s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1); }
 [data-step].on { opacity: 1; transform: none; }
+[data-until] { transition: opacity .35s; }
+[data-until].gone { opacity: 0; }
 [data-step].strike { opacity: 1; transform: none; }
 [data-step].strike::after { transform: rotate(-2deg) scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 [data-step].strike.on::after { transform: rotate(-2deg) scaleX(1); }

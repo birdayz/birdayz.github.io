@@ -52,6 +52,10 @@
     slides.forEach((s, n) => s.classList.toggle('active', n === i));
     const g = groups(slides[i]);
     g.forEach((els, n) => els.forEach((el) => el.classList.toggle('on', n < k)));
+    slides[i].querySelectorAll('[data-until]').forEach((el) => {
+      const n = g.findIndex((els) => els[0].dataset.step === el.dataset.until);
+      el.classList.toggle('gone', n >= 0 && n < k);
+    });
     const want = '#' + (i + 1) + (k ? '.' + k : '');
     if (location.hash !== want) history.replaceState(null, '', want);
     progress();
