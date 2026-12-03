@@ -1577,21 +1577,7 @@ body.blacked #black { display: block; }
 <section class="slide content" aria-label="Catalog bot">
   <p class="eyebrow">How we keep up</p>
   <h2 class="h">A bot keeps the catalog in line with vendor docs</h2>
-  <div class="area top-l">
-    <div class="cols c3" style="margin-bottom:36px">
-      <div class="card bar">
-        <div class="big-num">26 / 77</div>
-        <p class="big-cap">merged SDK PRs were catalog upkeep, in the three months to 16 Oct.</p>
-      </div>
-      <div class="card bar-b bar">
-        <div class="big-num b">16–64</div>
-        <p class="big-cap">days, roughly, a wrong value sat on main, in five recent cases.</p>
-      </div>
-      <div class="card bar-g bar">
-        <div class="big-num g">Mon</div>
-        <p class="big-cap">every week: an agent reads first-party vendor docs and opens one draft PR.</p>
-      </div>
-    </div>
+  <div class="area mid">
     <div class="flow">
       <div class="step"><p class="t">Plan</p><p>No model. Has anything changed?</p></div>
       <div class="step"><p class="t">Agent</p><p>Claude Code reads vendor docs, per vendor and route.</p></div>
@@ -1599,9 +1585,11 @@ body.blacked #black { display: block; }
       <div class="step good"><p class="t">Human</p><p>Reviews the draft PR and answers its questions.</p></div>
     </div>
   </div>
+  <p class="foot-note"><strong>Agent proposes, human decides.</strong> Every week, one draft PR.</p>
   <aside class="notes"><ul>
+    <li>Manual upkeep was a big share of SDK PRs</li>
+    <li>Wrong values sat on main for weeks</li>
     <li>Agent proposes, human decides</li>
-    <li>Check numbers public before Friday</li>
   </ul></aside>
 </section>
 
