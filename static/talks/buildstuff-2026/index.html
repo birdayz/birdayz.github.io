@@ -1595,33 +1595,6 @@ attributes:
   <p class="q">MCP fragmentation is real</p>
 </section>
 
-<section class="slide content" aria-label="Two principals">
-  <p class="eyebrow">Identity</p>
-  <h2 class="h">Two principals per request</h2>
-  <div class="area">
-    <div class="cols c-55">
-      <ul class="list tight">
-        <li>The request carries the agent's service account <strong>and</strong> the human it acts for. Keep both or lose attribution.</li>
-        <li>Authorize the human. Record each cost against both: which agent spent it, for whom.</li>
-        <li>Tool calls use the human's credentials, not the agent's.</li>
-      </ul>
-      <div class="stack">
-        <pre class="code" style="font-size:24px"><span class="k">Authorization</span>: Bearer <span class="p">&lt;agent SA JWT&gt;</span>
-<span class="k">acting for</span>:    <span class="s">user A</span>  <span class="c">← verified delegation</span></pre>
-        <div class="card bar glow">
-          <p class="k">Gateway</p>
-          <p class="mono" style="font-size:24px; line-height:1.8">authz  <span class="dim">→</span> user A's permissions<br>spend  <span class="dim">→</span> one cost, both identities<br>tools  <span class="dim">→</span> user A's token, from the vault</p>
-        </div>
-        <p class="small dim" style="margin:0">A shared service account makes every audit question unanswerable: who did this, and were they allowed to?</p>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Authorize the human, not the agent</li>
-    <li>Setup: tools depend on caller</li>
-  </ul></aside>
-</section>
-
 <section class="slide content" aria-label="Token vault">
   <p class="eyebrow">Identity</p>
   <h2 class="h">Two logins, and a vault</h2>
