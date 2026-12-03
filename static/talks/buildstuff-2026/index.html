@@ -1577,6 +1577,7 @@ attributes:
         <li><strong>Limits:</strong> max input tokens, max output tokens</li>
         <li><strong>Model:</strong> the same model across providers. Allow-list it once, fail over to another provider, compare prices.</li>
         <li>It ages, basically daily.</li>
+        <li>You can use AI to do the maintenance.</li>
       </ul>
     </div>
   </div>
@@ -1586,25 +1587,7 @@ attributes:
     <li>Same model, different price and features per route</li>
     <li>Allow-list: exact, strip region prefix, family</li>
     <li>Ask the catalog</li>
-  </ul></aside>
-</section>
-
-<section class="slide content" aria-label="Catalog bot">
-  <p class="eyebrow">How we keep up</p>
-  <h2 class="h">A bot keeps the catalog in line with vendor docs</h2>
-  <div class="area mid">
-    <div class="flow">
-      <div class="step"><p class="t">Plan</p><p>No model. Has anything changed?</p></div>
-      <div class="step"><p class="t">Agent</p><p>Claude Code reads vendor docs, per vendor and route.</p></div>
-      <div class="step"><p class="t">Check</p><p>No model. Tests the patch, rejects paths outside the catalog.</p></div>
-      <div class="step good"><p class="t">Human</p><p>Reviews the draft PR and answers its questions.</p></div>
-    </div>
-  </div>
-  <p class="foot-note"><strong>Agent proposes, human decides.</strong> Every week, one draft PR.</p>
-  <aside class="notes"><ul>
-    <li>Manual upkeep was a big share of SDK PRs</li>
-    <li>Wrong values sat on main for weeks</li>
-    <li>Agent proposes, human decides</li>
+    <li>Bot: Claude Code reads vendor docs, weekly draft PR. Agent proposes, human decides.</li>
   </ul></aside>
 </section>
 
