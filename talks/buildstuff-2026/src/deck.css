@@ -486,6 +486,8 @@ body.blacked #black { display: block; }
 .card.brand::before { background: var(--c); box-shadow: 0 0 24px var(--c); }
 .card .k.ph { display: flex; align-items: center; gap: 16px; }
 .card .ph .pi { width: 44px; height: 44px; flex: none; color: var(--c); }
+.wire .k.ph { display: flex; align-items: center; gap: 12px; }
+.wire .ph .pi { width: 30px; height: 30px; flex: none; color: var(--c, var(--ink)); }
 .list .list.subl { margin-top: 10px; gap: 6px; color: var(--muted); }
 .list .list.subl > li { padding-left: 28px; }
 .list .list.subl > li::before { width: 8px; height: 8px; background: var(--muted); box-shadow: none; }
