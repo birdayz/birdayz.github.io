@@ -1799,39 +1799,6 @@ authorize_url: https://…/oauth/
   </ul></aside>
 </section>
 
-<section class="slide content" aria-label="Three layers">
-  <p class="eyebrow">Why this happens</p>
-  <h2 class="h">A feature needs all three layers</h2>
-  <div class="area top-l">
-    <div class="cols c-46">
-      <div class="layers">
-        <div class="ly"><span class="n">1</span><div><h3>Spec version</h3><p>Old clients negotiate old revisions. Newer features do not exist for them.</p></div></div>
-        <div class="ly"><span class="n">2</span><div><h3>Client SDK</h3><p>Implements the feature, or not.</p></div></div>
-        <div class="ly"><span class="n">3</span><div><h3>Host</h3><p>The SDK has it. The host never wires it to the model.</p></div></div>
-      </div>
-      <div class="stack">
-        <div class="card bar">
-          <p class="k">notifications/tools/list_changed</p>
-          <p>Reaches the client. Whether the host re-lists is up to the host.</p>
-        </div>
-        <div class="card bar">
-          <p class="k">ttlMs: 0 · MCP 2026-07-28</p>
-          <p>"Treat as stale on next use." A SHOULD, a freshness hint, not a polling interval.</p>
-        </div>
-        <div class="card bar-v bar">
-          <p class="k">The model</p>
-          <p>Cannot fix any of this. "Reconnect this MCP server" is not something an LLM can do. The host does it, or it does not.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Spec ceiling, clients floor</li>
-    <li>Do not call 2025 clients noncompliant</li>
-    <li>URL elicitation only on tools/call</li>
-  </ul></aside>
-</section>
-
 <section class="slide content" aria-label="Lessons for tools">
   <p class="eyebrow">What to do about it</p>
   <h2 class="h">Build for the weakest client</h2>
