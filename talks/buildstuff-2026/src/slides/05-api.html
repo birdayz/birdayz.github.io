@@ -216,17 +216,17 @@
         <p class="k" style="margin:0 0 10px">Chat Completions</p>
         <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/chat/completions</span>
 {
-  "model": "gpt-5",
-  <span class="b">"stream": true</span>,
-  <span class="b">"max_completion_tokens"</span>: 256,
-  "messages": [
+  <span class="p"><span class="s">"model"</span></span>: <span class="s">"gpt-5"</span>,
+  <span class="p"><span class="s">"stream"</span></span>: <span class="n">true</span>,
+  <span class="p"><span class="s">"max_completion_tokens"</span></span>: <span class="n">256</span>,
+  <span class="p"><span class="s">"messages"</span></span>: [
     {
-      "role": <span class="b">"system"</span>,
-      "content": "Be brief."
+      <span class="p"><span class="s">"role"</span></span>: <span class="s">"system"</span>,
+      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Be brief."</span>
     },
     {
-      "role": "user",
-      "content": "Hi"
+      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
+      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Hi"</span>
     }
   ]
 }</pre>
@@ -235,59 +235,59 @@
         <p class="k" style="margin:0 0 10px">Messages</p>
         <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/messages</span>
 {
-  "model": "claude-sonnet-4-5",
-  <span class="b">"stream": true</span>,
-  <span class="b">"max_tokens"</span>: 256,
-  <span class="b">"system"</span>: "Be brief.",
-  "messages": [
+  <span class="p"><span class="s">"model"</span></span>: <span class="s">"claude-sonnet-4-5"</span>,
+  <span class="p"><span class="s">"stream"</span></span>: <span class="n">true</span>,
+  <span class="p"><span class="s">"max_tokens"</span></span>: <span class="n">256</span>,
+  <span class="p"><span class="s">"system"</span></span>: <span class="s">"Be brief."</span>,
+  <span class="p"><span class="s">"messages"</span></span>: [
     {
-      "role": "user",
-      "content": "Hi"
+      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
+      <span class="p"><span class="s">"content"</span></span>: <span class="s">"Hi"</span>
     }
   ]
 }</pre>
       </div>
       <div>
         <p class="k" style="margin:0 0 10px">Converse</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /model/</span><span class="b">&lt;model-id&gt;</span>
-<span class="c">  /</span><span class="b">converse-stream</span>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /model/&lt;model-id&gt;</span>
+<span class="c">  /converse-stream</span>
 {
-  <span class="b">"system"</span>: [
-    { "text": "Be brief." }
+  <span class="p"><span class="s">"system"</span></span>: [
+    { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Be brief."</span> }
   ],
-  "messages": [
+  <span class="p"><span class="s">"messages"</span></span>: [
     {
-      "role": "user",
-      "content": [
-        { "text": "Hi" }
+      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
+      <span class="p"><span class="s">"content"</span></span>: [
+        { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Hi"</span> }
       ]
     }
   ],
-  "inferenceConfig": {
-    <span class="b">"maxTokens"</span>: 256
+  <span class="p"><span class="s">"inferenceConfig"</span></span>: {
+    <span class="p"><span class="s">"maxTokens"</span></span>: <span class="n">256</span>
   }
 }</pre>
       </div>
       <div>
         <p class="k" style="margin:0 0 10px">generateContent</p>
-        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1beta/models/</span><span class="b">gemini-2.5-flash</span>
-<span class="c">  :</span><span class="b">streamGenerateContent</span>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1beta/models/gemini-2.5-flash</span>
+<span class="c">  :streamGenerateContent</span>
 {
-  <span class="b">"systemInstruction"</span>: {
-    "parts": [
-      { "text": "Be brief." }
+  <span class="p"><span class="s">"systemInstruction"</span></span>: {
+    <span class="p"><span class="s">"parts"</span></span>: [
+      { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Be brief."</span> }
     ]
   },
-  "contents": [
+  <span class="p"><span class="s">"contents"</span></span>: [
     {
-      "role": "user",
-      "parts": [
-        { "text": "Hi" }
+      <span class="p"><span class="s">"role"</span></span>: <span class="s">"user"</span>,
+      <span class="p"><span class="s">"parts"</span></span>: [
+        { <span class="p"><span class="s">"text"</span></span>: <span class="s">"Hi"</span> }
       ]
     }
   ],
-  "generationConfig": {
-    <span class="b">"maxOutputTokens"</span>: 256
+  <span class="p"><span class="s">"generationConfig"</span></span>: {
+    <span class="p"><span class="s">"maxOutputTokens"</span></span>: <span class="n">256</span>
   }
 }</pre>
       </div>
