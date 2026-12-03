@@ -207,6 +207,100 @@
   </ul></aside>
 </section>
 
+<section class="slide content" aria-label="Same request">
+  <p class="eyebrow">Core abstractions</p>
+  <h2 class="h">Same request, four wire APIs</h2>
+  <div class="area top-l">
+    <div class="cols c4" style="gap:20px">
+      <div>
+        <p class="k" style="margin:0 0 10px">Chat Completions</p>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/chat/completions</span>
+{
+  "model": "gpt-5",
+  <span class="b">"stream": true</span>,
+  <span class="b">"max_completion_tokens"</span>: 256,
+  "messages": [
+    {
+      "role": <span class="b">"system"</span>,
+      "content": "Be brief."
+    },
+    {
+      "role": "user",
+      "content": "Hi"
+    }
+  ]
+}</pre>
+      </div>
+      <div>
+        <p class="k" style="margin:0 0 10px">Messages</p>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1/messages</span>
+{
+  "model": "claude-sonnet-4-5",
+  <span class="b">"stream": true</span>,
+  <span class="b">"max_tokens"</span>: 256,
+  <span class="b">"system"</span>: "Be brief.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi"
+    }
+  ]
+}</pre>
+      </div>
+      <div>
+        <p class="k" style="margin:0 0 10px">Converse</p>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /model/</span><span class="b">&lt;model-id&gt;</span>
+<span class="c">  /</span><span class="b">converse-stream</span>
+{
+  <span class="b">"system"</span>: [
+    { "text": "Be brief." }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        { "text": "Hi" }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    <span class="b">"maxTokens"</span>: 256
+  }
+}</pre>
+      </div>
+      <div>
+        <p class="k" style="margin:0 0 10px">generateContent</p>
+        <pre class="code" style="font-size:15px; margin:0"><span class="c">POST /v1beta/models/</span><span class="b">gemini-2.5-flash</span>
+<span class="c">  :</span><span class="b">streamGenerateContent</span>
+{
+  <span class="b">"systemInstruction"</span>: {
+    "parts": [
+      { "text": "Be brief." }
+    ]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        { "text": "Hi" }
+      ]
+    }
+  ],
+  "generationConfig": {
+    <span class="b">"maxOutputTokens"</span>: 256
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Same request: system prompt, "Hi", 256 tokens, streaming</li>
+    <li>System prompt: message, field, array, object</li>
+    <li>Max tokens: four names</li>
+    <li>Model and streaming: body or URL</li>
+  </ul></aside>
+</section>
+
 <section class="slide content" aria-label="Routing">
   <p class="eyebrow">First design question</p>
   <h2 class="h">How does a client pick the provider?</h2>
