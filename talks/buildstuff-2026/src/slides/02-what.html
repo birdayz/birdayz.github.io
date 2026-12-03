@@ -5,7 +5,7 @@
   <p class="eyebrow">The obvious question</p>
   <h2 class="h">Isn't this just an API gateway?</h2>
   <div class="area top-l">
-    <div class="cols">
+    <div class="cols c-46">
       <div class="card bar-b bar" data-step="1">
         <p class="k">API gateway · thinks in HTTP</p>
         <pre class="code" style="font-size:24px"><span class="k">route</span>  /orders/*  → orders:8080
@@ -16,10 +16,10 @@
       <div class="card bar" data-step="2">
         <p class="k">AI gateway · thinks in GenAI</p>
         <pre class="code" style="font-size:24px"><span class="k">provider</span>  my-anthropic, my-bedrock
-<span class="k">model</span>     one name, several routes
-<span class="k">mcp</span>       jira, tools as the caller
-<span class="k">caller</span>    user A, through an agent</pre>
-        <p style="margin-top:20px">You configure providers, models and MCP servers. HTTP is still there, as a detail.</p>
+<span class="k">model</span>     allowlist models, fallbacks, smart model routers
+<span class="k">mcp</span>       all the tools you want
+<span class="k">identity</span>  users, agents, applications</pre>
+        <p style="margin-top:20px">You configure GenAI stuff.</p>
       </div>
     </div>
   </div>
@@ -27,7 +27,7 @@
   <aside class="notes"><ul>
     <li>Someone always asks</li>
     <li>Click: API gateway: HTTP, paths, hosts</li>
-    <li>Click: AI gateway: providers, models, MCP, caller</li>
+    <li>Click: AI gateway: providers, models, MCP, identities</li>
     <li>Layer above, can build on top</li>
   </ul></aside>
 </section>
