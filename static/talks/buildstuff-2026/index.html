@@ -1554,6 +1554,8 @@ body.blacked #black { display: block; }
  "wire_apis": ["anthropic_messages", "bedrock_converse"],
  "capabilities": {"reasoning": true, "tools": true,
                   "tool_search": <span class="b">false</span>},
+ "reasoning": {"budget": true},
+ "modalities": {"input": ["text", "image", "document"]},
  "constraints": {"max_input_tokens": 200000,
                  "max_output_tokens": 64000,
                  "supported_params": ["temperature", "top_p",
@@ -1568,7 +1570,8 @@ body.blacked #black { display: block; }
       <ul class="list tight">
         <li><strong>Wire API:</strong> per provider, per model. On Bedrock and Vertex, it's per model.</li>
         <li><strong>Pricing:</strong> per model, per route, region, service tier, context size, date, …</li>
-        <li><strong>Capabilities:</strong> which params, which features</li>
+        <li><strong>Capabilities:</strong> params, features, reasoning effort levels, modalities</li>
+        <li><strong>Limits:</strong> max input tokens, max output tokens</li>
         <li><strong>Allow-list:</strong> <span class="mono">model</span> ties routes to one model</li>
         <li>It ages. Models ship every month.</li>
       </ul>
