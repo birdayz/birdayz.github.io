@@ -178,7 +178,7 @@
   <h2 class="h">A connector wants the caller's schema</h2>
   <div class="area top-l">
     <div class="cols">
-      <div class="card bar-b bar">
+      <div class="card bar-b bar" data-step="1">
         <p class="k">Static · one schema for everyone</p>
         <pre class="code" style="font-size:23px">create_issue({
   project: <span class="n">string</span>,
@@ -189,7 +189,7 @@
           <li class="bad">Mistakes show up as failed calls to Jira.</li>
         </ul>
       </div>
-      <div class="card bar-g bar">
+      <div class="card bar-g bar" data-step="2">
         <p class="k">Dynamic · this project, this caller, only fields they can see</p>
         <pre class="code" style="font-size:23px">create_issue({
   summary:      <span class="n">string</span>,
@@ -206,8 +206,8 @@
   </div>
   <aside class="notes"><ul>
     <li>Jira: custom fields per project, per user</li>
-    <li>Static = EAV, bad</li>
-    <li>Per-caller schema is the point</li>
+    <li>Click: static = EAV, bad</li>
+    <li>Click: per-caller schema is the point</li>
   </ul></aside>
 </section>
 
