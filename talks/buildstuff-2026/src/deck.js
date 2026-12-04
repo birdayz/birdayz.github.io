@@ -10,6 +10,7 @@
   // section bookkeeping and chrome
   let sec = '', depth = 0;
   const TICKS = ['LLM APIs', 'Models', 'MCP'];
+  const MAIN = slides.findIndex(s => s.getAttribute('aria-label') === 'Thanks') + 1 || slides.length;
   slides.forEach((s, n) => {
     if (s.dataset.sec) sec = s.dataset.sec;
     s.dataset.secName = sec;
@@ -29,7 +30,7 @@
       c.innerHTML = '<img class="mark" alt="Redpanda" src="' + MARK + '">' +
         '<span>Johannes Brüderl</span><span class="sep">/</span><span>Build Stuff 2026</span>' +
         (sec ? '<span class="sep">/</span><span class="sec">' + sec + '</span>' : '') +
-        '<span class="num">' + String(n + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0') + '</span>';
+        '<span class="num">' + (n < MAIN ? String(n + 1).padStart(2, '0') + ' / ' + String(MAIN).padStart(2, '0') : 'B' + String(n + 1 - MAIN).padStart(2, '0')) + '</span>';
       s.appendChild(c);
     }
   });
