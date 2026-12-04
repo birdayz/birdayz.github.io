@@ -86,30 +86,46 @@
       <li data-step="1"><strong>End-to-end identity.</strong> Every call runs as the user.
         <ul class="list xs subl"><li>Upstream permissions apply. The audit log shows the user.</li></ul>
       </li>
-      <li data-step="2"><strong>The gateway brokers OAuth.</strong> Second login: consent with Jira, once.
+      <li data-step="5"><strong>The gateway brokers OAuth.</strong> Second login: consent with Jira, once.
         <ul class="list xs subl"><li>Token vault per user and connection. Encrypted, refreshed. The agent never sees it.</li></ul>
       </li>
     </ul>
-    <svg class="tr hub" viewBox="0 0 1640 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-step="1">
-      <path class="hl" d="M240 148 L400 148"/>
-      <path class="hl" d="M640 148 L820 148"/>
-      <text class="who" x="730" y="134" text-anchor="middle">SSO token</text>
-      <path class="hl" d="M1120 148 L1400 148"/>
-      <text class="who" x="1260" y="134" text-anchor="middle">alice’s Jira token</text>
-      <rect class="nd" x="0" y="110" width="240" height="76" rx="8"/>
-      <text class="nt" x="120" y="146" text-anchor="middle">alice</text>
-      <text class="who" x="120" y="172" text-anchor="middle">user</text>
-      <rect class="nd" x="400" y="110" width="240" height="76" rx="8"/>
-      <text class="nt" x="520" y="146" text-anchor="middle">Claude Code</text>
-      <text class="who" x="520" y="172" text-anchor="middle">agent</text>
-      <rect class="nd on" x="820" y="110" width="300" height="76" rx="10"/>
-      <text class="nt" x="970" y="148" text-anchor="middle" dominant-baseline="central">AI gateway</text>
-      <rect class="nd" x="1400" y="110" width="240" height="76" rx="8"/>
-      <text class="nt" x="1520" y="146" text-anchor="middle">Jira</text>
-      <text class="who" x="1520" y="172" text-anchor="middle">sees alice</text>
+    <svg class="tr hub" viewBox="0 0 1640 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g data-step="1">
+        <rect class="nd" x="0" y="110" width="240" height="76" rx="8"/>
+        <text class="nt" x="120" y="146" text-anchor="middle">alice</text>
+        <text class="who" x="120" y="172" text-anchor="middle">user</text>
+      </g>
       <g data-step="2">
+        <path class="hl" d="M240 148 L400 148"/>
+        <rect class="nd" x="400" y="110" width="240" height="76" rx="8"/>
+        <text class="nt" x="520" y="146" text-anchor="middle">Claude Code</text>
+        <text class="who" x="520" y="172" text-anchor="middle">agent</text>
+      </g>
+      <g data-step="3">
+        <path class="hl" d="M640 148 L820 148"/>
+        <text class="who" x="730" y="134" text-anchor="middle">SSO token</text>
+        <rect class="nd on" x="820" y="110" width="300" height="76" rx="10"/>
+        <text class="nt" x="970" y="148" text-anchor="middle" dominant-baseline="central">AI gateway</text>
+        <text class="who" x="730" y="176" text-anchor="middle">company SSO</text>
+      </g>
+      <g data-step="4">
+        <path class="hl" d="M1120 148 L1400 148"/>
+        <rect class="nd" x="1400" y="110" width="240" height="76" rx="8"/>
+        <text class="nt" x="1520" y="148" text-anchor="middle" dominant-baseline="central" data-until="6">Jira</text>
+      </g>
+      <text class="nt" x="1260" y="132" text-anchor="middle" style="fill:var(--warn);font-size:40px" data-step="4" data-until="5">?</text>
+      <g data-step="5">
         <path class="hl" d="M120 110 C 120 30, 1520 30, 1520 110" style="stroke-dasharray:5 6"/>
         <text class="who" x="820" y="40" text-anchor="middle" style="fill:var(--ink-2)">OAuth consent, once</text>
+      </g>
+      <g data-step="6">
+        <defs><marker id="obo-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--cyan)"/></marker></defs>
+        <text class="nt" x="1520" y="146" text-anchor="middle">Jira</text>
+        <text class="who" x="1520" y="172" text-anchor="middle">sees alice</text>
+        <text class="who" x="1260" y="134" text-anchor="middle">alice’s Jira token</text>
+        <path class="hl" d="M1520 186 C 1520 259, 1340 259, 1164 259" marker-end="url(#obo-ah)" style="stroke-opacity:.9"/>
+        <text class="who" x="1340" y="288" text-anchor="middle">tokens stored</text>
         <path class="hl" d="M970 186 L970 222"/>
         <rect class="nd" x="780" y="222" width="380" height="74" rx="8"/>
         <text class="nt" x="970" y="256" text-anchor="middle">Token vault</text>
