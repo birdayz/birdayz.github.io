@@ -942,7 +942,6 @@ body.blacked #black { display: block; }
     <li><span>01</span>LLM provider APIs</li>
     <li><span>02</span>Model catalogs</li>
     <li><span>03</span>MCP and tools</li>
-    <li><span>04</span>Cost</li>
     <li class="up"><span>↑</span>Then back up: should you build one?</li>
   </ol>
   <aside class="notes"><ul>
@@ -978,7 +977,7 @@ body.blacked #black { display: block; }
 <!-- ===================== 01 LLM PROVIDER APIS ===================== -->
 
 <section class="slide divider" data-sec="01 LLM APIs" data-depth="1" data-at="7" aria-label="Section 1">
-  <p class="idx">Deep dive · 01 / 04</p>
+  <p class="idx">Deep dive · 01 / 03</p>
   <h2 class="h">LLM provider API<br><span class="outline">deep dive</span></h2>
   <p class="q">Providers, wire protocols, and the conventions around them.</p>
 </section>
@@ -1736,7 +1735,7 @@ body.blacked #black { display: block; }
 <!-- ===================== 03 WHO IS THE AGENT ACTING AS ===================== -->
 
 <section class="slide divider" data-sec="03 MCP" data-depth="3" data-at="19" aria-label="Section 3">
-  <p class="idx">Deep dive · 03 / 04</p>
+  <p class="idx">Deep dive · 03 / 03</p>
   <h2 class="h">MCP</h2>
   <p class="q">MCP fragmentation is real</p>
 </section>
@@ -2068,80 +2067,6 @@ authorize_url: https://…/oauth/
 </section>
 
 
-<!-- ===================== 04 COST ===================== -->
-
-<section class="slide divider" data-sec="04 Cost" data-depth="4" data-at="31" aria-label="Section 4">
-  <p class="idx">Deep dive · 04 / 04</p>
-  <h2 class="h">What did that request<br><span class="outline">cost?</span></h2>
-  <p class="q">Token counts are not comparable across providers. And the budget check runs before the call, the cost is recorded after.</p>
-</section>
-
-<section class="slide content" aria-label="Token counters">
-  <p class="eyebrow">Counting tokens</p>
-  <h2 class="h">Every provider counts tokens differently</h2>
-  <div class="area">
-    <div class="cols c-55">
-      <ul class="list tight">
-        <li><strong>OpenAI:</strong> <span class="mono">completion_tokens</span> includes reasoning, <span class="mono">prompt_tokens</span> includes cache reads. Subsets of their parents.</li>
-        <li><strong>Anthropic:</strong> <span class="mono">input_tokens</span> already excludes cache reads. The opposite convention.</li>
-        <li><strong>Gemini:</strong> cached is a subset of prompt, the rest is disjoint. Half and half.</li>
-        <li><strong>Mistral on Bedrock:</strong> no token counts in the body of non-streaming responses. They are in the headers.</li>
-      </ul>
-      <div class="stack">
-        <div class="cols" style="gap:24px">
-          <div class="card bar-v bar">
-            <p class="k">OpenAI reports</p>
-            <p class="mono" style="font-size:22px; line-height:1.8">prompt      1200<br>cached       800<br>completion   500<br>reasoning    300</p>
-          </div>
-          <div class="card bar-g bar">
-            <p class="k">We store</p>
-            <p class="mono" style="font-size:22px; line-height:1.8">input        <span class="hl-g">400</span><br>cached       <span class="hl-g">800</span><br>output       <span class="hl-g">200</span><br>reasoning    <span class="hl-g">300</span></p>
-          </div>
-        </div>
-        <p class="small dim" style="margin:0">Four of our eight disjoint buckets. The others are cache writes at 5m, 1h and unknown TTL, and tool-use input. Multiply each by its route rate, then compare with the invoice.</p>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Subtract subsets in provider</li>
-    <li>Why provider abstraction</li>
-  </ul></aside>
-</section>
-
-<section class="slide content" aria-label="Budget overshoot">
-  <p class="eyebrow">Enforcing budgets</p>
-  <h2 class="h">Budgets overshoot. Bound it.</h2>
-  <div class="area">
-    <div class="cols c-55">
-      <div class="stack"><ul class="list tight">
-        <li>Cost is recorded asynchronously, off the hot path. The check runs before a request, never mid-stream.</li>
-        <li>So a cap can be overshot. Concurrency and pipeline lag bound it, not a flat dollar figure.</li>
-        <li>Every failure path fails open. A broken budget check must not take down inference.</li>
-      </ul>
-        <div class="card bar-b bar">
-          <p class="k">The pipeline will hurt you once</p>
-          <p>We replayed a usage topic into an additive cost table and counted the same cost twice. Every flush is now fenced on the committed offset.</p>
-        </div></div>
-      <div class="stack">
-        <div class="card bar">
-          <p class="k">Rough estimate, in-flight only</p>
-          <p class="mono" style="font-size:24px; line-height:1.7">in_flight × p99_cost<br>+ lag × p99_rate × p99_cost</p>
-          <table class="grid" style="margin-top:16px; font-size:22px">
-            <tr><td>5 concurrent × $0.01</td><td class="hl-g">$0.05</td></tr>
-            <tr><td>50 concurrent × $0.10</td><td class="hl-w">$5.00</td></tr>
-            <tr><td>500 concurrent × $0.50</td><td class="hl-b">$250.00</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Soft cap: lag, fail-open</li>
-    <li>429 in provider's error shape</li>
-  </ul></aside>
-</section>
-
-
 <!-- ===================== 05 SHOULD YOU BUILD ONE ===================== -->
 
 <section class="slide divider" data-sec="Build or buy" data-depth="0" data-at="34" aria-label="Section 5">
@@ -2190,41 +2115,21 @@ authorize_url: https://…/oauth/
       <thead><tr><th>You are</th><th>You mostly need</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td>A small team<span class="v">one or two providers</span></td><td>Keys out of the apps, a spend limit</td><td><span class="pill ok">buy or self-host</span> <span class="small">an open-source proxy is enough</span></td></tr>
-        <tr><td>A platform team<span class="v">many teams, many providers</span></td><td>Cost per team, allow-lists, one base URL for everyone</td><td><span class="pill ok">buy or self-host</span> <span class="small">build only the glue</span></td></tr>
-        <tr><td>A regulated enterprise<span class="v">data stays in your cloud</span></td><td>Per-user identity, audit, tools that act as the user</td><td><span class="pill cy">self-host</span> <span class="small">or a vendor that deploys into your account</span></td></tr>
+        <tr><td>A platform team<span class="v">many teams, many providers</span></td><td>Cost per team, allow-lists, one base URL for everyone</td><td><span class="pill ok">buy or build</span> <span class="small">self-hosting is not worth it</span></td></tr>
+        <tr><td>A regulated enterprise<span class="v">data stays in your cloud</span></td><td>Per-user identity, audit, tools that act as the user</td><td><span class="pill ok">buy</span> <span class="small">a vendor that deploys into your account</span></td></tr>
         <tr><td>An AI platform vendor<span class="v">the gateway is your product</span></td><td>All of the above, for your customers</td><td><span class="pill meh">build</span> <span class="small">and staff it for good</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="foot-note"><strong>The real question:</strong> who updates the catalog, operates the gateway and reconciles the bill. You, or the vendor?</p>
   <aside class="notes"><ul>
     <li>We are last row; was wrong on commodity</li>
     <li>Don't build stream writer</li>
   </ul></aside>
 </section>
 
-<section class="slide content" aria-label="Checklist">
-  <p class="eyebrow">Whatever you pick</p>
-  <h2 class="h">Five tests before you commit</h2>
-  <div class="area top-l">
-    <div class="rows">
-      <div class="row"><span class="n">01</span><span class="t">Replay one stream</span><span class="d">API coverage: does it pass the provider's API through, or quietly rewrite it?</span></div>
-      <div class="row"><span class="n">02</span><span class="t">Compare two routes</span><span class="d">Catalog: same model, two providers. Right name, price, features?</span></div>
-      <div class="row"><span class="n">03</span><span class="t">Revoke one user's grant</span><span class="d">Identity: does the agent lose access, or run on a service account?</span></div>
-      <div class="row"><span class="n">04</span><span class="t">Re-list after consent</span><span class="d">Tools: does your client see the new tools without a restart?</span></div>
-      <div class="row"><span class="n">05</span><span class="t">Reconcile one invoice</span><span class="d">Cost: does its number match the provider's bill?</span></div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Takeaway 3</li>
-    <li>Leave up for photos</li>
-    <li>Thanks, questions at 40:00</li>
-  </ul></aside>
-</section>
-
 <section class="slide title" data-nochrome data-at="40" aria-label="Thanks">
   <p class="meta-top">Build Stuff 2026 · Vilnius</p>
-  <h1 class="h">Thanks.<br><span class="outline">Questions?</span></h1>
+  <h1 class="h">Thanks!</h1>
   <p class="who" style="margin-top:70px">Johannes Brüderl <span>· Principal Software Engineer · Redpanda Data</span></p>
   <p class="mono hl" style="margin-top:28px;font-size:30px">github.com/birdayz</p>
   <aside class="notes"><ul>
@@ -2655,6 +2560,80 @@ instructions: Refresh the tool catalog
   </ul></aside>
 </section>
 
+
+<!-- ===================== BACKUP: COST ===================== -->
+
+<section class="slide divider" data-sec="Backup" aria-label="Cost">
+  <p class="idx">Backup · Cost</p>
+  <h2 class="h">What did that request<br><span class="outline">cost?</span></h2>
+  <p class="q">Token counts are not comparable across providers. And the budget check runs before the call, the cost is recorded after.</p>
+</section>
+
+<section class="slide content" aria-label="Token counters">
+  <p class="eyebrow">Backup · Counting tokens</p>
+  <h2 class="h">Every provider counts tokens differently</h2>
+  <div class="area">
+    <div class="cols c-55">
+      <ul class="list tight">
+        <li><strong>OpenAI:</strong> <span class="mono">completion_tokens</span> includes reasoning, <span class="mono">prompt_tokens</span> includes cache reads. Subsets of their parents.</li>
+        <li><strong>Anthropic:</strong> <span class="mono">input_tokens</span> already excludes cache reads. The opposite convention.</li>
+        <li><strong>Gemini:</strong> cached is a subset of prompt, the rest is disjoint. Half and half.</li>
+        <li><strong>Mistral on Bedrock:</strong> no token counts in the body of non-streaming responses. They are in the headers.</li>
+      </ul>
+      <div class="stack">
+        <div class="cols" style="gap:24px">
+          <div class="card bar-v bar">
+            <p class="k">OpenAI reports</p>
+            <p class="mono" style="font-size:22px; line-height:1.8">prompt      1200<br>cached       800<br>completion   500<br>reasoning    300</p>
+          </div>
+          <div class="card bar-g bar">
+            <p class="k">We store</p>
+            <p class="mono" style="font-size:22px; line-height:1.8">input        <span class="hl-g">400</span><br>cached       <span class="hl-g">800</span><br>output       <span class="hl-g">200</span><br>reasoning    <span class="hl-g">300</span></p>
+          </div>
+        </div>
+        <p class="small dim" style="margin:0">Four of our eight disjoint buckets. The others are cache writes at 5m, 1h and unknown TTL, and tool-use input. Multiply each by its route rate, then compare with the invoice.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Subtract subsets in provider</li>
+    <li>Why provider abstraction</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="Budget overshoot">
+  <p class="eyebrow">Backup · Enforcing budgets</p>
+  <h2 class="h">Budgets overshoot. Bound it.</h2>
+  <div class="area">
+    <div class="cols c-55">
+      <div class="stack"><ul class="list tight">
+        <li>Cost is recorded asynchronously, off the hot path. The check runs before a request, never mid-stream.</li>
+        <li>So a cap can be overshot. Concurrency and pipeline lag bound it, not a flat dollar figure.</li>
+        <li>Every failure path fails open. A broken budget check must not take down inference.</li>
+      </ul>
+        <div class="card bar-b bar">
+          <p class="k">The pipeline will hurt you once</p>
+          <p>We replayed a usage topic into an additive cost table and counted the same cost twice. Every flush is now fenced on the committed offset.</p>
+        </div></div>
+      <div class="stack">
+        <div class="card bar">
+          <p class="k">Rough estimate, in-flight only</p>
+          <p class="mono" style="font-size:24px; line-height:1.7">in_flight × p99_cost<br>+ lag × p99_rate × p99_cost</p>
+          <table class="grid" style="margin-top:16px; font-size:22px">
+            <tr><td>5 concurrent × $0.01</td><td class="hl-g">$0.05</td></tr>
+            <tr><td>50 concurrent × $0.10</td><td class="hl-w">$5.00</td></tr>
+            <tr><td>500 concurrent × $0.50</td><td class="hl-b">$250.00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Soft cap: lag, fail-open</li>
+    <li>429 in provider's error shape</li>
+  </ul></aside>
+</section>
+
 </div>
 <script>
 (() => {
@@ -2668,7 +2647,7 @@ instructions: Refresh the tool catalog
 
   // section bookkeeping and chrome
   let sec = '', depth = 0;
-  const TICKS = ['LLM APIs', 'Models', 'MCP', 'Cost'];
+  const TICKS = ['LLM APIs', 'Models', 'MCP'];
   slides.forEach((s, n) => {
     if (s.dataset.sec) sec = s.dataset.sec;
     s.dataset.secName = sec;

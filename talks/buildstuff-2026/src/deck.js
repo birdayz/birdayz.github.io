@@ -9,7 +9,7 @@
 
   // section bookkeeping and chrome
   let sec = '', depth = 0;
-  const TICKS = ['LLM APIs', 'Models', 'MCP', 'Cost'];
+  const TICKS = ['LLM APIs', 'Models', 'MCP'];
   slides.forEach((s, n) => {
     if (s.dataset.sec) sec = s.dataset.sec;
     s.dataset.secName = sec;
