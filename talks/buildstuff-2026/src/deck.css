@@ -489,6 +489,8 @@ body.blacked #black { display: block; }
 .tr .stub { fill: none; stroke: rgba(155,123,255,.28); stroke-width: 1.5; stroke-dasharray: 4 6; }
 .tr .ir { fill: rgba(155,123,255,.10); stroke: var(--violet); stroke-width: 2.5; filter: drop-shadow(0 0 22px rgba(155,123,255,.45)); }
 .tr .irt { font-family: var(--display); font-weight: 600; font-size: 96px; fill: var(--ink); }
+.tr.hub { height: 300px; margin-top: 30px; }
+.tr .hl { fill: none; stroke: var(--cyan); stroke-opacity: .55; stroke-width: 2; }
 .tr .irs { font-family: var(--mono); font-size: 19px; letter-spacing: .04em; fill: var(--violet); }
 .card.brand::before { background: var(--c); box-shadow: 0 0 24px var(--c); }
 .card .k.ph { display: flex; align-items: center; gap: 16px; }
