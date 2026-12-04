@@ -315,6 +315,7 @@ table.grid tr.ours td:first-child { color: var(--cyan); }
 .decree { margin-top: 56px; padding: 28px 40px 30px; border: 2px solid var(--cyan); border-radius: 8px; background: rgba(14,17,34,.85); box-shadow: 0 0 0 6px rgba(67,245,224,.08), 0 0 60px -10px rgba(67,245,224,.45); }
 .decree .dk { margin: 0 0 14px; font-family: var(--mono); font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
 .decree p { margin: 0; font-size: 28px; line-height: 1.45; color: var(--ink-2); }
+.decree .ds { margin: 0 0 4px; font-size: 40px; font-weight: 600; line-height: 1.2; color: var(--ink); }
 .decree .t1, .decree .t2 { display: inline-block; width: 270px; font-family: var(--mono); font-weight: 600; }
 .decree .t1 { color: var(--cyan); } .decree .t2 { color: var(--violet); }
 .u .host { color: var(--ink-2); }

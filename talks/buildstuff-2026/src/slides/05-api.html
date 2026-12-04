@@ -423,28 +423,30 @@
   <h2 class="h">Trimming <span class="mono hl" style="font-size:.9em">/v1/v1</span> is a hack</h2>
   <div class="area top-l">
     <div class="legend"><span class="l1">base URL</span><span class="l2">upstream URL</span><span class="l3">appended by the SDK · never touched</span></div>
-    <div class="swap" data-step="1">
+    <div class="decree" data-step="1" style="margin-top:28px">
+      <p class="dk">For now and forever</p>
+      <p class="ds">The official SDK is the spec.</p>
+      <p><span class="t1">Base URL</span> what the user types into the provider's official SDK.</p>
+      <p><span class="t2">Upstream URL</span> where the gateway sends it. Whatever the SDK adds after the base URL gets appended.</p>
+    </div>
+    <div class="swap" data-step="2">
       <p class="sk">OpenAI SDK</p>
         <span class="sl">base URL</span><span class="u"><span class="mnt">…/providers/my-openai</span><span class="app">/chat/completions</span></span>
         <span class="sl">upstream URL</span><span class="u"><span class="up">https://api.openai.com/v1</span><span class="app">/chat/completions</span></span>
     </div>
-    <div class="swap" data-step="2">
+    <div class="swap" data-step="3">
       <p class="sk">Anthropic SDK</p>
         <span class="sl">base URL</span><span class="u"><span class="mnt">…/providers/my-anthropic</span><span class="app">/v1/messages</span></span>
         <span class="sl">upstream URL</span><span class="u"><span class="up">https://api.anthropic.com</span><span class="app">/v1/messages</span></span>
-    </div>
-    <div class="decree" data-step="3">
-      <p class="dk">For now and forever</p>
-      <p><span class="t1">Base URL</span> what the user types into the provider's official SDK.</p>
-      <p><span class="t2">Upstream URL</span> where the gateway sends it. Whatever the SDK adds after the base URL gets appended.</p>
     </div>
   </div>
   <aside class="notes"><ul>
     <li>Workaround: strip /v1; breaks again</li>
     <li>Two things called "base URL"</li>
-    <li>Click 1, OpenAI: type ours, SDK appends</li>
-    <li>Click 2, Anthropic: same, /v1 other side</li>
-    <li>Click 3: base URL = typed; upstream URL = destination</li>
+    <li>Click 1: base URL = typed; upstream URL = destination</li>
+    <li>SDK decides it all, not the docs</li>
+    <li>Click 2, OpenAI: type ours, SDK appends</li>
+    <li>Click 3, Anthropic: same, /v1 other side</li>
     <li>Provider derives upstream from config + protocol</li>
     <li>If asked: one slash at join</li>
   </ul></aside>
