@@ -2709,13 +2709,13 @@ instructions: Refresh the tool catalog
 
   // progress bar, one segment per section
   const bar = document.createElement('div'); bar.id = 'progress';
-  const secs = [...new Set(slides.map((s) => s.dataset.secName))];
+  const secs = [...new Set(slides.slice(0, MAIN).map((s) => s.dataset.secName))];
   secs.forEach(() => { const e = document.createElement('i'); e.appendChild(document.createElement('b')); bar.appendChild(e); });
   document.body.appendChild(bar);
   function progress() {
     const cur = slides[i].dataset.secName;
     secs.forEach((name, n) => {
-      const mine = slides.map((s, idx) => [s, idx]).filter(([s]) => s.dataset.secName === name);
+      const mine = slides.slice(0, MAIN).map((s, idx) => [s, idx]).filter(([s]) => s.dataset.secName === name);
       const first = mine[0][1], last = mine[mine.length - 1][1];
       let f = i > last ? 1 : i < first ? 0 : (i - first + 1) / (last - first + 1);
       bar.children[n].firstChild.style.transform = 'scaleX(' + f + ')';
