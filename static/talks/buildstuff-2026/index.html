@@ -1683,24 +1683,24 @@ body.blacked #black { display: block; }
     <div class="cols c-55">
       <pre class="code" style="font-size:18px"><span class="k">id</span>: <span class="s">eu.anthropic.claude-haiku-4-5-20251001-v1:0</span>
 <span class="k">model</span>: <span class="s">anthropic/claude-haiku-4-5</span> <span class="tag gw">failover</span> <span class="tag ui">UI</span>
-<span class="k">wire_apis</span>: [<span class="s">anthropic_messages</span>, <span class="s">bedrock_converse</span>] <span class="tag gw">routing</span> <span class="tag ui">snippets</span>
+<span class="k">wire_apis</span>: [<span class="s">anthropic_messages</span>, <span class="s">bedrock_converse</span>] <span class="tag gw">translate</span> <span class="tag ui">snippets</span>
 <span class="k">capabilities</span>:
-  <span class="k">tools</span>: <span class="n">true</span> <span class="tag ag">agent</span>
+  <span class="k">tools</span>: <span class="n">true</span> <span class="tag ag">agent</span> <span class="tag gw">failover</span>
   <span class="k">tool_search</span>: <span class="n">false</span>
 <span class="k">reasoning</span>:
   <span class="k">budget</span>: <span class="n">true</span>
 <span class="k">modalities</span>:
   <span class="k">input</span>: [<span class="s">text</span>, <span class="s">image</span>, <span class="s">document</span>]
 <span class="k">constraints</span>:
-  <span class="k">max_input_tokens</span>: <span class="n">200000</span> <span class="tag ag">agent</span>
-  <span class="k">max_output_tokens</span>: <span class="n">64000</span>
-  <span class="k">supported_params</span>: [<span class="s">temperature</span>, <span class="s">top_p</span>, <span class="s">max_tokens</span>, <span class="s">stop</span>] <span class="tag gw">gateway</span>
+  <span class="k">max_input_tokens</span>: <span class="n">200000</span> <span class="tag ag">agent</span> <span class="tag ui">UI</span>
+  <span class="k">max_output_tokens</span>: <span class="n">64000</span> <span class="tag gw">gateway</span>
+  <span class="k">supported_params</span>: [<span class="s">temperature</span>, <span class="s">top_p</span>, <span class="s">max_tokens</span>, <span class="s">stop</span>]
 <span class="k">pricing</span>: <span class="tag co">cost</span>
   <span class="k">input_usd_per_m</span>: <span class="n">1.10</span>
   <span class="k">output_usd_per_m</span>: <span class="n">5.50</span>
   <span class="k">cached_input_usd_per_m</span>: <span class="n">0.11</span>
 <span class="k">attributes</span>:
-  <span class="k">inference_geo</span>: <span class="s">eu</span> <span class="tag gw">policy</span>
+  <span class="k">inference_geo</span>: <span class="s">eu</span> <span class="tag ui">UI</span>
 <span class="c"># trimmed, simplified</span></pre>
       <ul class="list tight">
         <li><strong>Why:</strong> agents need the limits. Your UI needs snippets, release and retirement dates, providers.</li>
@@ -1716,6 +1716,10 @@ body.blacked #black { display: block; }
   <aside class="notes"><ul>
     <li>Why: the agent needs max input tokens and friends</li>
     <li>UI: code snippets need the wire protocol, flag release and retirement dates, show which providers serve the model</li>
+    <li>model: failover group key, UI groups one model across providers</li>
+    <li>wire_apis: gateway decides pass through or translate, UI picks the snippet</li>
+    <li>tools: no fallback to a host that lacks a needed capability</li>
+    <li>max_input_tokens: context meter, agent client limits. max_output_tokens: gateway fills max_tokens, Messages requires it</li>
     <li>Real entry: Haiku 4.5 on Bedrock EU</li>
     <li>Anthropic direct: tool_search true, input 1.00</li>
     <li>Same model, different price and features per route</li>
