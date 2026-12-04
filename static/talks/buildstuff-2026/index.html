@@ -288,6 +288,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .code .n { color: var(--warn); }
 .code .p { color: var(--cyan); }
 .code .b { color: var(--bad); }
+.code .tag { display: inline-block; margin-left: 10px; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; line-height: 21px; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; opacity: .9; }
+.code .tag.ag { color: var(--cyan); }
+.code .tag.ui { color: var(--lime); }
+.code .tag.gw { color: var(--violet); }
+.code .tag.co { color: var(--warn); }
 .code .hi { background: rgba(67,245,224,.12); outline: 1px solid rgba(67,245,224,.35); border-radius: 3px; }
 
 /* ---------- pills & tables ---------- */
@@ -1677,25 +1682,25 @@ body.blacked #black { display: block; }
   <div class="area top-l">
     <div class="cols c-55">
       <pre class="code" style="font-size:18px"><span class="k">id</span>: <span class="s">eu.anthropic.claude-haiku-4-5-20251001-v1:0</span>
-<span class="k">model</span>: <span class="s">anthropic/claude-haiku-4-5</span>
-<span class="k">wire_apis</span>: [<span class="s">anthropic_messages</span>, <span class="s">bedrock_converse</span>]
+<span class="k">model</span>: <span class="s">anthropic/claude-haiku-4-5</span> <span class="tag gw">failover</span> <span class="tag ui">UI</span>
+<span class="k">wire_apis</span>: [<span class="s">anthropic_messages</span>, <span class="s">bedrock_converse</span>] <span class="tag gw">routing</span> <span class="tag ui">snippets</span>
 <span class="k">capabilities</span>:
-  <span class="k">tools</span>: <span class="n">true</span>
+  <span class="k">tools</span>: <span class="n">true</span> <span class="tag ag">agent</span>
   <span class="k">tool_search</span>: <span class="n">false</span>
 <span class="k">reasoning</span>:
   <span class="k">budget</span>: <span class="n">true</span>
 <span class="k">modalities</span>:
   <span class="k">input</span>: [<span class="s">text</span>, <span class="s">image</span>, <span class="s">document</span>]
 <span class="k">constraints</span>:
-  <span class="k">max_input_tokens</span>: <span class="n">200000</span>
+  <span class="k">max_input_tokens</span>: <span class="n">200000</span> <span class="tag ag">agent</span>
   <span class="k">max_output_tokens</span>: <span class="n">64000</span>
-  <span class="k">supported_params</span>: [<span class="s">temperature</span>, <span class="s">top_p</span>, <span class="s">max_tokens</span>, <span class="s">stop</span>]
-<span class="k">pricing</span>:
+  <span class="k">supported_params</span>: [<span class="s">temperature</span>, <span class="s">top_p</span>, <span class="s">max_tokens</span>, <span class="s">stop</span>] <span class="tag gw">gateway</span>
+<span class="k">pricing</span>: <span class="tag co">cost</span>
   <span class="k">input_usd_per_m</span>: <span class="n">1.10</span>
   <span class="k">output_usd_per_m</span>: <span class="n">5.50</span>
   <span class="k">cached_input_usd_per_m</span>: <span class="n">0.11</span>
 <span class="k">attributes</span>:
-  <span class="k">inference_geo</span>: <span class="s">eu</span>
+  <span class="k">inference_geo</span>: <span class="s">eu</span> <span class="tag gw">policy</span>
 <span class="c"># trimmed, simplified</span></pre>
       <ul class="list tight">
         <li><strong>Why:</strong> agents need the limits. Your UI needs snippets, release and retirement dates, providers.</li>

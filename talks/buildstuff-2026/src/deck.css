@@ -181,6 +181,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .code .n { color: var(--warn); }
 .code .p { color: var(--cyan); }
 .code .b { color: var(--bad); }
+.code .tag { display: inline-block; margin-left: 10px; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; line-height: 21px; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; opacity: .9; }
+.code .tag.ag { color: var(--cyan); }
+.code .tag.ui { color: var(--lime); }
+.code .tag.gw { color: var(--violet); }
+.code .tag.co { color: var(--warn); }
 .code .hi { background: rgba(67,245,224,.12); outline: 1px solid rgba(67,245,224,.35); border-radius: 3px; }
 
 /* ---------- pills & tables ---------- */
