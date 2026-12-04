@@ -106,7 +106,7 @@ Optionally, before the tone iterations, run 5 parallel reviewer agents (differen
 
 ## Talks
 
-Slide decks live in `talks/<name>/` (sources, fonts, `build.py`). `python3 talks/<name>/build.py` writes one self-contained `static/talks/<name>/index.html`, served at `nerden.de/talks/<name>/`. Commit the built file; CI only runs Hugo. For a new talk, copy an existing deck directory and replace `src/slides/`.
+Slide decks live in `talks/<name>/` (sources, fonts, `build.py`). `python3 talks/<name>/build.py` writes one self-contained `static/talks/<name>/index.html`, served at `nerden.de/talks/<name>/`. Commit the built file; CI only runs Hugo. For a new talk, copy an existing deck directory and replace `src/slides/`, then add it to `content/talks.md` (listed at `/talks/`, preview image in `static/img/talks/`).
 
 ## Content
 

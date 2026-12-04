@@ -1,0 +1,19 @@
+{{ partial "header" . }}
+{{ partial "nav" . }}
+<section class="section">
+  <div class="container">
+    <h1 class="title">{{ .Title }}</h1>
+    <div class="talks">
+      {{- range .Params.talks }}
+      <a class="talk" href="{{ .slides }}">
+        <img src="{{ .image }}" alt="{{ .title }}" loading="lazy">
+        <div class="talk-meta">
+          <div class="talk-title">{{ .title }}</div>
+          <div class="talk-sub">{{ .event }} · {{ .date }}</div>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ partial "footer" . }}

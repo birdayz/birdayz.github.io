@@ -172,3 +172,48 @@ h6:hover .heading-anchor {
   border-radius: 6px;
   color: #1f2933;
 }
+
+/* ---- Talks ---- */
+.talks {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.talk {
+  display: block;
+  max-width: 720px;
+  border: 1px solid #21262d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 10px 28px rgba(13, 17, 23, 0.12);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.talk:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16), 0 16px 36px rgba(13, 17, 23, 0.22);
+}
+
+.talk img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.talk-meta {
+  padding: 1rem 1.25rem;
+}
+
+.talk-title {
+  color: #f0f3f6;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.talk-sub {
+  color: #9aa4b2;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
