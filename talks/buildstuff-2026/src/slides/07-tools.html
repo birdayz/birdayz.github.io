@@ -215,34 +215,21 @@
 <section class="slide content" aria-label="What the gateway does">
   <p class="eyebrow">Tools</p>
   <h2 class="h">The list of tools is not fixed either</h2>
+  <p class="lede">The tools an MCP server lists can depend on the user.</p>
   <div class="area top-l">
-    <div class="cols c3">
-      <div class="card bar">
-        <p class="k">Not connected</p>
-        <h3>connect_account</h3>
-        <p>One tool. It returns the sign-in link.</p>
-        <pre class="code" style="font-size:23px; margin-top:14px">status: token_expired
-authorize_url: https://…/oauth/
-  v1/authorize?provider=…</pre>
-      </div>
-      <div class="card bar-g bar">
-        <p class="k">Connected</p>
-        <h3>The real tools</h3>
-        <p>Alice signs in. Now she gets the Jira tools.</p>
-      </div>
-      <div class="card bar-v bar">
-        <p class="k">Permission lost</p>
-        <h3>Tools disappear</h3>
-        <p>Alice loses access to a project. Its tools are gone.</p>
-      </div>
-    </div>
+    <ul class="list">
+      <li data-step="1"><strong>Log in first.</strong> Without it, the user does not even see the list of tools.</li>
+      <li data-step="2"><strong>Different per user.</strong> Alice and Bob get different tools.
+        <ul class="list xs subl"><li>From access policies in the gateway, or from the remote system.</li></ul>
+      </li>
+    </ul>
   </div>
-  <p class="foot-note"><strong>So the gateway discovers on every list.</strong> No shared cache.</p>
+  <p class="foot-note" data-step="3"><strong>So the gateway discovers on every list.</strong> No shared cache.</p>
   <aside class="notes"><ul>
-    <li>Not connected: only connect_account, returns the link</li>
-    <li>Sign in: the real tools show up</li>
-    <li>Lose a permission: tools go away</li>
-    <li>Gateway discovers on every list, no shared cache</li>
+    <li>The tool list depends on who calls</li>
+    <li>Click: not logged in, no tools. We return connect_account with the sign-in link</li>
+    <li>Click: per user. Gateway policies or upstream permissions</li>
+    <li>Click: discover on every list, no shared cache</li>
     <li>Next: do the clients pick it up?</li>
   </ul></aside>
 </section>
