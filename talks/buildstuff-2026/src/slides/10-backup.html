@@ -190,6 +190,24 @@ data: {"type":"response.output_text.delta",…}</pre>
   </ul></aside>
 </section>
 
+<section class="slide content" aria-label="The incident">
+  <p class="eyebrow">Backup · A real incident · our own production gateway</p>
+  <h2 class="h">OAuth worked. The agent still only saw <span class="hl">connect_account</span></h2>
+  <div class="area top-xl">
+    <div class="flow">
+      <div class="step" data-step="1"><p class="t">1 · List</p><p>A connector MCP lists only <span class="mono">connect_account</span>. Calling it returns <span class="mono">token_expired</span> and a link.</p></div>
+      <div class="step" data-step="2"><p class="t">2 · Sign in</p><p>Browser OAuth. The vault stores the token for this user.</p></div>
+      <div class="step good" data-step="3"><p class="t">3 · Check</p><p><span class="mono">connect_account</span> again: <span class="hl-g">connected, discovery succeeded.</span></p></div>
+      <div class="step bad" data-step="4"><p class="t">4 · Still stale</p><p>The host still shows one tool. A raw <span class="mono">tools/list</span> in the same session returns the real ones.</p></div>
+    </div>
+    <p class="foot-note" data-step="5" style="margin-top:56px; font-size:30px">The gateway was right. The host kept the list it fetched at startup. A fresh process saw everything.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>Walk steps</li>
+    <li>My client bad, or everyone?</li>
+  </ul></aside>
+</section>
+
 <section class="slide content" aria-label="Why connect_account">
   <p class="eyebrow">Backup · Why a tool, and not elicitation</p>
   <h2 class="h">The spec has a consent flow. Not for listing.</h2>
@@ -418,5 +436,35 @@ instructions: Refresh the tool catalog
   <aside class="notes"><ul>
     <li>Bedrock: marketplace, per-model rules</li>
     <li>No rule, only exceptions</li>
+  </ul></aside>
+</section>
+
+<section class="slide content" aria-label="What building one takes">
+  <p class="eyebrow">Backup · If you build it</p>
+  <h2 class="h">What you sign up for</h2>
+  <div class="area top-l">
+    <div class="cols">
+      <div class="card bar">
+        <p class="k">A stream writer</p>
+        <p>Tees, buffers and parses several wire formats, and decides whether it may still withhold bytes from the client. Ours is about 800 lines on its own.</p>
+      </div>
+      <div class="card bar">
+        <p class="k">Tests against hosts you don't control</p>
+        <p>Recorded contract tests on every PR, live tests every night. When a provider changes the format, someone updates the codec and its fixtures.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">A catalog that follows the vendors</p>
+        <p>New models every month, prices and deprecations per route. We run a bot for it, and the bot needs upkeep too.</p>
+      </div>
+      <div class="card bar-v bar">
+        <p class="k">Models from docs alone</p>
+        <p>We support Bedrock model families we cannot enable in our own AWS account. The wire shapes come from the API reference.</p>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note"><strong>None of this is a one-off.</strong> It is a team, permanently.</p>
+  <aside class="notes"><ul>
+    <li>Takeaway 4</li>
+    <li>Cards: last 30 minutes</li>
   </ul></aside>
 </section>
