@@ -1,0 +1,75 @@
+<section class="section">
+  <div class="container">
+    <nav id="nav-main" class="nav">
+      <div id="nav-name" class="nav-left">
+        <a id="nav-anchor" class="nav-item" href="{{ .Site.BaseURL }}">
+          <img src="/android-chrome-512x512.png" alt="Logo" style="height: 48px; margin-right: 10px; vertical-align: middle;">
+          <h1 id="nav-heading" class="title is-4" style="display: inline-block; vertical-align: middle;">{{ .Site.Title }}</h1>
+        </a>
+      </div>
+      <div class="nav-right">
+        <nav id="nav-items" class="nav-item level is-mobile">
+          <a class="level-item" aria-label="talks" title="Talks" href="/talks/">
+            <span class="icon">
+              <i class>
+                <svg viewbox='0 0 24 24' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' aria-hidden='true'>
+                  <path d="M2 3h20"/>
+                  <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/>
+                  <path d="m7 21 5-5 5 5"/>
+                </svg>
+              </i>
+            </span>
+          </a>
+          {{- $social := ( .Site.Params.social ) -}}
+          {{- range $platform := $social.config.platforms -}}
+          {{- with $username := ( index $social $platform ) -}}
+          <a class="level-item" aria-label="{{ $platform }}" href='{{ print ( index $.Site.Data.theme.social.base $platform ) $username }}'
+            target='_blank' rel='me noopener'>
+            <span class="icon">
+              <i class>
+                {{- partial "svg/icons" $platform -}}
+              </i>
+            </span>
+          </a>
+          {{- end -}}
+          {{- end -}}
+	  <a class="level-item" aria-label="CV" href='{{ .Site.Params.social.cv }}' target='_blank' rel='noopener'>
+            <span class="icon">
+              <i class>
+		<img src="/cv.png"/>
+              </i>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </nav>
+
+    <nav class="nav">
+      {{ if (isset .Site.Params "sections_left" ) }}
+      <div class="nav-left">
+        {{- range $section, $printable := .Site.Params.sections_left -}}
+        {{- if $printable -}}
+        <a class="nav-item" href="{{$section}}">
+          <h2 class="title is-5">{{$printable}}</h2>
+        </a>
+        {{- end -}}
+        {{- end -}}
+      </div>
+      {{ end }}
+
+      {{ if (isset .Site.Params "sections_right" ) }}
+      <div class="nav-right">
+        {{- range $section, $printable := .Site.Params.sections_right -}}
+        {{- if $printable -}}
+        <a class="nav-item" href="{{$section}}">
+          <h2 class="title is-5">{{$printable}}</h2>
+        </a>
+        {{- end -}}
+        {{- end -}}
+      </div>
+      {{ end }}
+    </nav>
+
+  </div>
+  <script src="/js/navicon-shift.js"></script>
+</section>

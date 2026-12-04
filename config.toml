@@ -64,9 +64,6 @@ cv = "https://docs.google.com/document/d/1WiBnj7C-rgTfPN60yUWxQVwueiJniPGrRJ3J0J
 platforms = ["github","email","linkedin","xing"]
 
 
-[params.sections_left]
-"/talks/" = "Talks"
-
 [taxonomies]
 tag ="tags"
 
