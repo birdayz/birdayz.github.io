@@ -112,24 +112,34 @@
       <g data-step="4">
         <path class="hl" d="M1120 148 L1400 148"/>
         <rect class="nd" x="1400" y="110" width="240" height="76" rx="8"/>
-        <text class="nt" x="1520" y="148" text-anchor="middle" dominant-baseline="central" data-until="7">Jira</text>
+        <text class="nt" x="1520" y="148" text-anchor="middle" dominant-baseline="central" data-until="8">Jira</text>
       </g>
       <text class="nt" x="1260" y="132" text-anchor="middle" style="fill:var(--warn);font-size:40px" data-step="4" data-until="5">?</text>
-      <g data-step="5">
+      <g data-step="5" data-until="8">
         <path class="hl" d="M120 110 C 120 30, 1520 30, 1520 110" style="stroke-dasharray:5 6"/>
         <text class="who" x="820" y="40" text-anchor="middle" style="fill:var(--ink-2)">OAuth consent, once</text>
       </g>
       <defs><marker id="obo-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--cyan)"/></marker></defs>
-      <g data-step="6">
+      <g data-step="6" data-until="8">
         <path class="hl" d="M1520 186 C 1520 250, 1090 250, 1090 192" marker-end="url(#obo-ah)" style="stroke-opacity:.9"/>
         <text class="who" x="1305" y="272" text-anchor="middle">redirect · auth code</text>
       </g>
-      <g data-step="7">
+      <g data-step="7" data-until="8">
         <path class="hl" d="M880 186 L880 218" marker-end="url(#obo-ah)" style="stroke-opacity:.9"/>
         <text class="who" x="894" y="210">stores tokens</text>
+      </g>
+      <g data-step="7">
         <rect class="nd" x="660" y="222" width="380" height="74" rx="8"/>
         <text class="nt" x="850" y="256" text-anchor="middle">Token vault</text>
         <text class="who" x="850" y="282" text-anchor="middle">per user · KMS · refresh</text>
+      </g>
+      <g data-step="8">
+        <text class="who" x="320" y="134" text-anchor="middle" style="fill:var(--ink-2)">next request</text>
+        <path class="hl" d="M240 148 L398 148" marker-end="url(#obo-ah)" style="stroke-opacity:1;stroke-width:3"/>
+        <path class="hl" d="M640 148 L818 148" marker-end="url(#obo-ah)" style="stroke-opacity:1;stroke-width:3"/>
+        <path class="hl" d="M880 218 L880 190" marker-end="url(#obo-ah)" style="stroke-opacity:1;stroke-width:3"/>
+        <text class="who" x="894" y="210">reads token</text>
+        <path class="hl" d="M1120 148 L1398 148" marker-end="url(#obo-ah)" style="stroke-opacity:1;stroke-width:3"/>
         <text class="nt" x="1520" y="146" text-anchor="middle">Jira</text>
         <text class="who" x="1520" y="172" text-anchor="middle">sees alice</text>
         <text class="who" x="1260" y="134" text-anchor="middle">alice’s Jira token</text>
@@ -141,6 +151,8 @@
     <li>On behalf of: the agent acts as the user, end to end</li>
     <li>Shared admin token = everyone sees what the bot sees</li>
     <li>Gateway is the OAuth client, user consents once per connection</li>
+    <li>Click: tokens stored in the vault</li>
+    <li>Click: next request from alice, gateway reads her token, calls Jira as alice</li>
     <li>Gateway injects the token per call, agent never holds it</li>
   </ul></aside>
 </section>
