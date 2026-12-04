@@ -218,6 +218,64 @@
     P.querySelector('.wall').textContent = new Date().toTimeString().slice(0, 5);
   }
 
+  // ---------- title graph: agentic loop ----------
+  function titleLoop() {
+    const g = document.querySelector('.slide.title .graph');
+    if (!g) return;
+    const host = g.closest('.slide'), box = g.querySelector('.sigs');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); box.appendChild(e); return e; };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const live = async () => { while (!host.classList.contains('active') || document.hidden) await sleep(400); };
+    const CL = [
+      { d: 'M300 640 C 440 640, 440 790, 580 790', at: [300, 640], cls: '' },
+      { d: 'M250 800 C 415 800, 415 790, 580 790', at: [250, 800], cls: 's2' },
+      { d: 'M320 960 C 450 960, 450 790, 580 790', at: [320, 960], cls: 's3' },
+    ];
+    const TG = { llm: { d: ' C 715 790, 715 620, 850 620', at: [850, 620], wait: 1100 },
+      mcp: { d: ' C 740 790, 740 790, 900 790', at: [900, 790], wait: 350 },
+      a2a: { d: ' C 715 790, 715 960, 850 960', at: [850, 960], wait: 1400 } };
+    const RUNS = [
+      [['llm', 'tool_use: jira.search'], ['mcp', 'tool_result'], ['llm', 'tool_use: jira.comment'], ['mcp', 'tool_result'], ['llm', 'tool_use: ask agent'], ['a2a', 'task completed'], ['llm', 'end_turn']],
+      [['llm', 'tool_use: grafana.query'], ['mcp', 'tool_result'], ['llm', 'tool_use: grafana.logs'], ['mcp', 'tool_result'], ['llm', 'end_turn']],
+      [['llm', 'tool_use: salesforce.find'], ['mcp', 'tool_result'], ['llm', 'end_turn']],
+    ];
+    const LEG = 1300, DASH = 46;
+    CL.forEach((c, ci) => {
+      const paths = {}, rings = {};
+      for (const t in TG) {
+        const p = mk('path', { class: 'sig ' + c.cls, d: c.d + TG[t].d });
+        const L = p.getTotalLength();
+        p.style.strokeDasharray = DASH + ' ' + (L + 200); p.style.strokeDashoffset = DASH;
+        paths[t] = [p, L];
+        rings[t] = mk('circle', { class: 'ring ' + c.cls, cx: TG[t].at[0], cy: TG[t].at[1], r: 8 });
+      }
+      const say = mk('text', { class: 'say ' + c.cls, x: c.at[0] - 8, y: c.at[1] + 36 });
+      const hop = (t, back) => {
+        const [p, L] = paths[t];
+        const f = [{ strokeDashoffset: DASH }, { strokeDashoffset: -L }];
+        return p.animate(back ? f.reverse() : f, { duration: LEG, easing: 'ease-in-out' }).finished;
+      };
+      const ping = (t) => rings[t].animate([{ r: 8, opacity: .9 }, { r: 26, opacity: 0 }], { duration: 700, easing: 'ease-out' });
+      (async () => {
+        await sleep(ci * 2200);
+        for (;;) {
+          for (const [t, label] of RUNS[ci]) {
+            await live();
+            await hop(t, false);
+            ping(t);
+            await sleep(TG[t].wait);
+            await hop(t, true);
+            say.textContent = label;
+            say.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 1700 });
+            await sleep(450);
+          }
+          await sleep(2600);
+        }
+      })();
+    });
+  }
+
   // ---------- boot ----------
   if (PRINT) { document.body.classList.add('print'); slides.forEach((s) => { s.classList.add('active'); steps(s).forEach((e) => e.classList.add('on')); }); return; }
   const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
@@ -230,4 +288,5 @@
   addEventListener('resize', fit);
   fit();
   render(true);
+  if (!PRESENTER) titleLoop();
 })();

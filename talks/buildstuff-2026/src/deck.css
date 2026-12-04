@@ -276,9 +276,13 @@ table.grid tr.ours td:first-child { color: var(--cyan); }
 
 .graph { position: absolute; right: 0; top: 0; width: 980px; height: 1080px; pointer-events: none; }
 .graph .edge { stroke: rgba(150,165,210,.45); stroke-width: 1.5; stroke-dasharray: 3 9; fill: none; }
-.graph .sig { stroke: var(--cyan); stroke-width: 2.5; fill: none; stroke-dasharray: 40 900; stroke-dashoffset: 940; filter: drop-shadow(0 0 8px rgba(67,245,224,.9)); animation: travel 4.2s linear infinite; }
-.graph .sig.s2 { animation-delay: -1.4s; stroke: var(--violet); filter: drop-shadow(0 0 8px rgba(155,123,255,.9)); }
-.graph .sig.s3 { animation-delay: -2.8s; stroke: var(--green); filter: drop-shadow(0 0 8px rgba(180,255,90,.9)); }
+.graph .sig { stroke: var(--cyan); stroke-width: 2.5; fill: none; filter: drop-shadow(0 0 8px rgba(67,245,224,.9)); }
+.graph .sig.s2 { stroke: var(--violet); filter: drop-shadow(0 0 8px rgba(155,123,255,.9)); }
+.graph .sig.s3 { stroke: var(--green); filter: drop-shadow(0 0 8px rgba(180,255,90,.9)); }
+.graph .ring { fill: none; stroke: var(--cyan); stroke-width: 2; opacity: 0; }
+.graph .ring.s2 { stroke: var(--violet); } .graph .ring.s3 { stroke: var(--green); }
+.graph text.say { fill: var(--cyan); letter-spacing: .06em; opacity: 0; }
+.graph text.say.s2 { fill: var(--violet); } .graph text.say.s3 { fill: var(--green); }
 .graph text { font-family: var(--mono); font-size: 15px; letter-spacing: .16em; fill: var(--muted); }
 @keyframes travel { to { stroke-dashoffset: 0; } }
 @keyframes breathe { 50% { opacity: .45; } }
