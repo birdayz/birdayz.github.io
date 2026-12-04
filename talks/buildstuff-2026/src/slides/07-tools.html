@@ -217,74 +217,39 @@
   <h2 class="h">The list of tools is not fixed either</h2>
   <p class="lede">The tools an MCP server lists can depend on the user.</p>
   <div class="area top-l">
-    <ul class="list">
-      <li data-step="1"><strong>Log in first.</strong> Without it, the user does not even see the list of tools.</li>
-      <li data-step="2"><strong>Different per user.</strong> Alice and Bob get different tools.
-        <ul class="list xs subl"><li>From access policies in the gateway, or from the remote system.</li></ul>
-      </li>
-    </ul>
-  </div>
-  <p class="foot-note" data-step="3"><strong>So the gateway discovers on every list.</strong> No shared cache.</p>
-  <aside class="notes"><ul>
-    <li>The tool list depends on who calls</li>
-    <li>Click: not logged in, no tools. We return connect_account with the sign-in link</li>
-    <li>Click: per user. Gateway policies or upstream permissions</li>
-    <li>Click: discover on every list, no shared cache</li>
-    <li>Next: do the clients pick it up?</li>
-  </ul></aside>
-</section>
-
-
-
-<section class="slide content" aria-label="Client matrix">
-  <p class="eyebrow">Same catalog change, five clients · fake server, wire traces · tested Nov 2026</p>
-  <h2 class="h">Who picks up the new tools?</h2>
-  <div class="area top-l">
-    <table class="grid">
-      <thead><tr><th>Client</th><th>Silent change</th><th>With list_changed</th><th>ttlMs: 0</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Code<span class="v">2.1.331</span></td><td><span class="pill bad">stale</span></td><td><span class="pill ok">re-lists</span> <span class="small">model sees old + new, old one rejected locally</span></td><td><span class="pill bad">ignored</span></td></tr>
-        <tr><td>OpenCode<span class="v">2.2.7</span></td><td><span class="pill bad">stale</span></td><td><span class="pill ok">re-lists</span> <span class="small">only the new tools</span></td><td><span class="pill bad">ignored</span></td></tr>
-        <tr><td>Codex<span class="v">0.162.0</span></td><td><span class="pill bad">stale</span></td><td><span class="pill bad">logs it</span> <span class="small">does not re-list</span></td><td><span class="pill bad">ignored</span></td></tr>
-        <tr><td>LangChain<span class="v">1.5.2 · mcp-adapters 0.3.2</span></td><td><span class="pill bad">stale</span></td><td><span class="pill bad">receives it</span> <span class="small">keeps the old tools</span></td><td><span class="pill na">not tested</span></td></tr>
-        <tr class="ours"><td>Our managed agent</td><td><span class="pill ok">re-lists</span> <span class="small">same turn, 10/10 runs</span></td><td><span class="pill na">not needed</span></td><td><span class="pill ok">honored</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="foot-note">Claude Code, Codex and OpenCode negotiated MCP 2026-07-28 for the TTL test. Recovery today: reconnect the server in Claude Code and OpenCode, a new thread in Codex.</p>
-  <aside class="notes"><ul>
-    <li>Silent: 0 of 4. Notification: 2 of 4. TTL: 0 of 3</li>
-    <li>Our agent re-lists every step</li>
-    <li>Snapshot November</li>
-  </ul></aside>
-</section>
-
-<section class="slide content" aria-label="Lessons for tools">
-  <p class="eyebrow">What to do about it</p>
-  <h2 class="h">Build for the weakest client</h2>
-  <div class="area top-l">
-    <div class="cols">
+    <div class="cols" style="grid-template-columns:1.2fr 1fr; gap:56px">
+      <ul class="list">
+        <li data-step="1"><strong>Log in first.</strong> Until then, one tool: <span class="mono">connect_account</span>. It returns the sign-in link.</li>
+        <li data-step="2"><strong>Why a tool?</strong> Tools are the universal language every agent speaks.
+          <ul class="list xs subl"><li>MCP can do more, like elicitation. A lot of clients do not support it. You will see this everywhere.</li></ul>
+        </li>
+        <li data-step="3"><strong>Different per user.</strong> Alice and Bob get different tools.
+          <ul class="list xs subl"><li>From access policies in the gateway, or from the remote system.</li></ul>
+        </li>
+      </ul>
+      <div class="tl" data-step="1">
       <div class="card bar">
-        <p class="k">01 · Treat capabilities as hints</p>
-        <p>A negotiated spec version says what a client may understand, not what its host does with it.</p>
+        <p class="k">alice</p>
+        <div class="stack">
+          <div data-until="3"><p class="tool ca">connect_account</p></div>
+          <div data-step="3"><p class="tool">jira_search</p><p class="tool">jira_get_issue</p><p class="tool">jira_create_issue</p><p class="tool">jira_transition</p><p class="role">project lead</p></div>
+        </div>
       </div>
       <div class="card bar">
-        <p class="k">02 · Stable names where you can</p>
-        <p>If schemas are safe to show before sign-in, list the real tools and return the sign-in link on call. Bifrost's default. TrueFoundry too.</p>
+        <p class="k">bob</p>
+        <div class="stack">
+          <div data-until="3"><p class="tool ca">connect_account</p></div>
+          <div data-step="3"><p class="tool">jira_search</p><p class="tool">jira_get_issue</p><p class="role">read-only</p></div>
+        </div>
       </div>
-      <div class="card bar-v bar">
-        <p class="k">03 · Push alone does not fix it</p>
-        <p>Sending <span class="mono">list_changed</span> helps Claude Code and OpenCode. Codex and LangChain stayed stale.</p>
-      </div>
-      <div class="card bar-g bar glow">
-        <p class="k">04 · Own the agent loop</p>
-        <p>Discover per caller and per model step, not once at startup. Honor <span class="mono">ttlMs</span>. Ours re-lists inside the same turn.</p>
       </div>
     </div>
   </div>
-  <p class="foot-note"><strong>The thesis:</strong> connector MCPs want caller-specific schemas. The spec allows it, the gateway has to deliver it, the clients are not ready.</p>
   <aside class="notes"><ul>
-    <li>Static schema only works for 02</li>
-    <li>Land thesis, then cost</li>
+    <li>The tool list depends on who calls</li>
+    <li>Click: not logged in. Only connect_account, returns the sign-in link</li>
+    <li>Click: why a tool. Every client speaks tools. Elicitation etc. exist, most clients do not support them</li>
+    <li>Click: logged in, the real tools. Alice and Bob differ: gateway policies or upstream permissions</li>
+    <li>Next: build or buy</li>
   </ul></aside>
 </section>

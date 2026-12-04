@@ -437,6 +437,16 @@ table.grid tr.ours td:first-child { color: var(--cyan); }
 body.overview .dive .sonar li, .print .dive .sonar li { opacity: 1; transform: none; }
 body.overview .dive .dive-line, .print .dive .dive-line { height: 1080px; }
 
+/* ---------- per-user tool lists ---------- */
+
+.tl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.tl .role { margin: 6px 0 0; font-family: var(--mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+.tl .card { padding-top: 28px; padding-bottom: 22px; }
+.tl .stack { display: grid; margin-top: 18px; }
+.tl .stack > * { grid-area: 1 / 1; align-self: start; }
+.tl .tool { margin: 0 0 12px; padding: 9px 14px; font-family: var(--mono); font-size: 21px; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; background: rgba(67,245,224,.05); }
+.tl .tool.ca { color: var(--warn); border-color: rgba(255,181,71,.5); background: rgba(255,181,71,.06); }
+
 /* ---------- build steps ---------- */
 
 [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .35s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1); }
