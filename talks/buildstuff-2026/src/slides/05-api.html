@@ -557,9 +557,9 @@
       <text class="k" x="0" y="40">Same wire protocol</text>
       <text class="t" x="0" y="96">Pass through</text>
       <text class="s" x="0" y="140">No translation</text>
-      <rect class="nd" x="480" y="63" width="300" height="64" rx="6"/>
-      <text class="nt" x="504" y="105">Messages</text><text class="who" x="756" y="102" text-anchor="end">client</text>
-      <path class="ln" d="M780 95 L 878 95" marker-end="url(#tr-arr)"/>
+      <rect class="nd" x="480" y="63" width="340" height="64" rx="6"/>
+      <text class="nt" x="504" y="105">Messages</text><text class="who" x="796" y="102" text-anchor="end">client</text><use href="#tr-ant" x="690" y="83" width="24" height="24" fill="#d97757"/>
+      <path class="ln" d="M820 95 L 878 95" marker-end="url(#tr-arr)"/>
       <rect class="gw" x="880" y="63" width="340" height="64" rx="6"/>
       <text class="gt" x="1050" y="102" text-anchor="middle">model id · auth · path</text>
       <path class="ln" d="M1220 95 L 1288 95" marker-end="url(#tr-arr)"/>
@@ -567,7 +567,7 @@
       <text class="nt" x="1314" y="105">Messages</text><text class="who" x="1616" y="102" text-anchor="end">Anthropic</text><use href="#tr-ant" x="1474" y="83" width="24" height="24" fill="#d97757"/>
       <g data-step="1">
       <rect x="1290" y="63" width="350" height="64" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
-      <text class="gt" x="1465" y="46" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
+      <text class="gt" x="1640" y="46" text-anchor="end" style="fill:var(--bad)">✕ 500 internal server error</text>
       <path d="M1288 117 L 1224 117" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
       </g>
       <g data-step="2">
@@ -576,17 +576,17 @@
       <text class="nt" x="1314" y="192">Messages</text><text class="who" x="1616" y="189" text-anchor="end">Bedrock</text><use href="#tr-aws" x="1498" y="170" width="24" height="24" fill="var(--ink)"/>
       </g>
       <g data-step="3">
-      <rect class="nd on" x="480" y="300" width="300" height="48" rx="6"/>
-      <text class="ct on" x="500" y="333">Messages</text><text class="who" x="756" y="331" text-anchor="end">client</text>
-      <path class="ln" d="M780 316 L 1288 316" marker-end="url(#tr-arr)"/>
-      <text class="cap" x="1034" y="300" text-anchor="middle">direct</text>
-      <rect class="nd on" x="1290" y="300" width="350" height="48" rx="6"/>
-      <text class="ct on" x="1310" y="333">Messages</text><text class="who" x="1616" y="331" text-anchor="end">Anthropic</text><use href="#tr-ant" x="1474" y="312" width="24" height="24" fill="#d97757"/>
+      <rect class="nd on" x="480" y="290" width="340" height="64" rx="6"/>
+      <text class="nt" x="504" y="332">Messages</text><text class="who" x="796" y="329" text-anchor="end">client</text><use href="#tr-ant" x="690" y="310" width="24" height="24" fill="#d97757"/>
+      <path class="ln" d="M820 322 L 1288 322" marker-end="url(#tr-arr)"/>
+      <text class="cap" x="1054" y="308" text-anchor="middle">direct</text>
+      <rect class="nd on" x="1290" y="290" width="350" height="64" rx="6"/>
+      <text class="nt" x="1314" y="332">Messages</text><text class="who" x="1616" y="329" text-anchor="end">Anthropic</text><use href="#tr-ant" x="1474" y="310" width="24" height="24" fill="#d97757"/>
       </g>
       <g data-step="4">
-      <rect x="1290" y="300" width="350" height="48" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
-      <text class="gt" x="1465" y="286" text-anchor="middle" style="fill:var(--bad)">✕ 429 rate limited</text>
-      <path d="M1288 336 L 784 336" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
+      <rect x="1290" y="290" width="350" height="64" rx="6" fill="none" stroke="var(--bad)" stroke-width="2"/>
+      <text class="gt" x="1640" y="273" text-anchor="end" style="fill:var(--bad)">✕ 500 internal server error</text>
+      <path d="M1288 344 L 824 344" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#tr-bad)"/>
       </g>
       <g data-step="5">
       <text class="k v" x="0" y="250">Different wire protocol</text>
@@ -595,15 +595,15 @@
       <text class="s dim" x="0" y="414">Thinking traces are not</text>
       <text class="s dim" x="0" y="450">transferable across</text>
       <text class="s dim" x="0" y="486">most providers</text>
-      <path class="ln" d="M630 348 L 630 446 Q 630 466 650 466 L 948 466" marker-end="url(#tr-arr)"/>
+      <path class="ln" d="M630 354 L 630 446 Q 630 466 650 466 L 948 466" marker-end="url(#tr-arr)"/>
       <text class="cap" x="790" y="452" text-anchor="middle">decode</text>
       <rect class="ir" x="950" y="411" width="200" height="110" rx="10"/>
       <text class="irt" x="1050" y="490" text-anchor="middle" style="font-size:64px">IR</text>
       <text class="irs" x="1050" y="552" text-anchor="middle">intermediate representation</text>
       <path class="ln" d="M1150 466 L 1288 466" marker-end="url(#tr-arr)"/>
       <text class="cap" x="1219" y="452" text-anchor="middle">encode</text>
-      <rect class="nd on" x="1290" y="442" width="350" height="48" rx="6"/>
-      <text class="ct on" x="1310" y="475">Responses</text><text class="who" x="1616" y="473" text-anchor="end">OpenAI</text><use href="#tr-oai" x="1511" y="454" width="24" height="24" fill="var(--ink)"/>
+      <rect class="nd on" x="1290" y="434" width="350" height="64" rx="6"/>
+      <text class="nt" x="1314" y="476">Responses</text><text class="who" x="1616" y="473" text-anchor="end">OpenAI</text><use href="#tr-oai" x="1511" y="454" width="24" height="24" fill="var(--ink)"/>
       </g>
     </svg>
   </div>
@@ -612,10 +612,10 @@
     <li>Client speaks Messages, Anthropic speaks Messages: pass through</li>
     <li>Swap model id, auth, path</li>
     <li>Pass through often keeps the reasoning traces, even the encrypted ones</li>
-    <li>Click: Anthropic says 429</li>
+    <li>Click: Anthropic says 500</li>
     <li>Click: fallback, same model on Bedrock Messages, still pass through</li>
     <li>Click: first attempt direct, Messages to Messages, no IR</li>
-    <li>Click: 429</li>
+    <li>Click: 500</li>
     <li>Click: fallback to another wire protocol: Messages to IR to Responses</li>
     <li>Lossy: thinking traces do not transfer</li>
     <li>Click: fallback rides on this</li>
