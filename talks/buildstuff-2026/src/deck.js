@@ -179,9 +179,11 @@
   }
   function presenter() {
     if (!P) return;
-    const fh = (innerHeight - 28 - 10 - 2 * 21) / 2;
-    const fw = Math.floor(Math.min(fh * 16 / 9, innerWidth * 0.5));
-    P.querySelectorAll('.frame').forEach((fr) => { fr.style.width = fw + 'px'; });
+    const NX = 0.45;
+    const fh = (innerHeight - 28 - 10 - 2 * 21) / (1 + NX);
+    const fw = Math.floor(Math.min(fh * 16 / 9, innerWidth * 0.64));
+    P.querySelector('.cur').style.width = fw + 'px';
+    P.querySelector('.nxt').style.width = Math.floor(fw * NX) + 'px';
     place(P.querySelector('.cur'), slides[i], k);
     const g = groups(slides[i]);
     if (k < g.length) place(P.querySelector('.nxt'), slides[i], k + 1);
