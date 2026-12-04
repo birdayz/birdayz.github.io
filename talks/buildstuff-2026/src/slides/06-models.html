@@ -28,17 +28,19 @@
   <span class="k">inference_geo</span>: <span class="s">eu</span>
 <span class="c"># trimmed, simplified</span></pre>
       <ul class="list tight">
+        <li><strong>Why:</strong> agents need the limits. Your UI needs snippets, release and retirement dates, providers.</li>
         <li><strong>Wire protocol:</strong> per provider, per model. On Bedrock and Vertex, it's per model.</li>
         <li><strong>Pricing:</strong> per model, per route, region, service tier, context size, date, …</li>
         <li><strong>Capabilities:</strong> params, features, reasoning effort levels, modalities</li>
         <li><strong>Limits:</strong> max input tokens, max output tokens</li>
         <li><strong>Model:</strong> the same model across providers. Allow-list it once, fail over to another provider, compare prices.</li>
-        <li>It ages, basically daily.</li>
-        <li>You can use AI to do the maintenance.</li>
+        <li>It ages, basically daily. AI can do the maintenance.</li>
       </ul>
     </div>
   </div>
   <aside class="notes"><ul>
+    <li>Why: the agent needs max input tokens and friends</li>
+    <li>UI: code snippets need the wire protocol, flag release and retirement dates, show which providers serve the model</li>
     <li>Real entry: Haiku 4.5 on Bedrock EU</li>
     <li>Anthropic direct: tool_search true, input 1.00</li>
     <li>Same model, different price and features per route</li>
